@@ -393,13 +393,13 @@ function measure() {
   if (M.s) hist.push(M.s); if (hist.length > 150) hist.shift();
   const ok = { b: M.b >= 25 && M.b <= 88, s: M.s >= 25, t: M.t >= 80 };
   [['mB', 'b'], ['mS', 's'], ['mT', 't']].forEach(([id, k]) => { $(id).querySelector('b').textContent = M[k]; $(id).classList.toggle('bad', !ok[k]); });
-  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = stream && !engReady ? Math.min(90, prog + 10) : Math.min(100, prog + (stream ? 8 : 4)); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
+  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = stream ? Math.min(90, prog + 10) : Math.min(100, prog + 4); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
   wave();
 }
 function setProg() { $('pN').textContent = prog; $('pb').firstElementChild.style.width = prog + '%'; $('pb').setAttribute('aria-valuenow', prog); }
 function tip(ok) {
   let s;
-  if (busy) s = ['第 2 步', '辨識中', stream && cfg.key && !engReady ? '第一次要下載辨識模型，約 40 秒。' : '請稍候。'];
+  if (busy) s = ['第 2 步', '辨識中', stream && cfg.key && !engReady ? '影像辨識準備中，約需半分鐘。' : '請稍候。'];
   else if (hit) s = hit.done ? ['完成', '已加入清單', '按「掃描下一個」繼續。'] : ['第 3 步', '確認品項', '核對名稱、尺寸與效期，再加入清單。'];
   else if (frozen) s = ['已暫停', '畫面定格中', '按「繼續」恢復即時影像。'];
   else if (noteMsg) s = ['需要你選擇', '沒有認出品項', '從操作選單選擇品項，或再拍一次。'];
@@ -407,7 +407,8 @@ function tip(ok) {
   else if (ok && !ok.s) s = ['第 1 步', '對準敷料包裝', '靠近一點，讓文字清楚。'];
   else if (ok && !ok.t) s = ['第 2 步', '拿穩手機', '畫面晃動，掃描會暫停。'];
   else s = ['第 2 步', stream ? '辨識中，整片入鏡' : '保持不動', '認出來就會自動顯示。'];
-  if (stream && !hit && !busy && !noteMsg && cfg.key && !engReady) s = ['可以先掃條碼', '影像辨識準備中', '第一次約 40 秒，之後就是即時辨識。'];
+  if (stream && !hit && !busy && !noteMsg && cfg.key && !engReady) s = ['可以先掃條碼', '影像辨識準備中', '約需半分鐘，準備好會自動開始。網頁不要關掉。'];
+  else if (stream && !hit && !busy && !noteMsg && !frozen && miss >= 5) s = ['還在辨識', '靠近一點，或換個角度', '敷料整片入鏡；有包裝請對準條碼。'];
   ['tS', 'tT', 'tP'].forEach((id, i) => { if ($(id).textContent !== s[i]) $(id).textContent = s[i]; }); setProg();
 }
 function wave() {
@@ -441,10 +442,17 @@ const ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': ['cvs-film', 'cvs-hc10
 // 模型下載到這台裝置執行（inferencejs），照片不會上傳
 let eng = null, engId = '', engReady = false;
 const limit = (p, ms, msg) => { let tm; return Promise.race([p, new Promise((_, no) => { tm = setTimeout(() => no(Error(msg)), ms); })]).finally(() => clearTimeout(tm)); };
+// 模型檔（約 42 MB）存在這台裝置，之後開網頁不用重新下載。換新模型時會刪掉舊檔
+// 不要開 WebGPU 或 WEBGL_USE_SHAPES_UNIFORMS：實測比較快，但這個模型會算錯、認不出敷料
+const KEEP = `{const F=self.fetch.bind(self);self.fetch=async(u,o)=>{let x;try{x=new URL(typeof u==='string'?u:u.url)}catch{return F(u,o)}if(!x.pathname.endsWith('.bin')||!self.caches)return F(u,o);const k=x.origin+x.pathname,dir=k.slice(0,k.lastIndexOf('/'));let c;try{c=await caches.open('dscan-model');const h=await c.match(k);if(h)return h}catch{}const r=await F(u,o);if(c&&r.ok){const y=r.clone();(async()=>{try{for(const q of await c.keys())if(!q.url.startsWith(dir+'/'))await c.delete(q);await c.put(k,y)}catch{}})()}return r}}\n`;
+async function newWorker(e) { // 建立辨識程式時，把上面的存檔功能接在最前面
+  const o = URL.createObjectURL; URL.createObjectURL = b => o.call(URL, String(b.type).startsWith('text/javascript') ? new Blob([KEEP, b], { type: b.type }) : b);
+  let p; try { p = e.startWorkerByModelId(cfg.model, cfg.key); } finally { URL.createObjectURL = o; } return p;
+}
 function loadModel() {
   const id = cfg.model + '|' + cfg.key; if (eng && engId === id) return eng;
   engId = id; engReady = false;
-  const p = (async () => { const { InferenceEngine } = await import('https://cdn.jsdelivr.net/npm/inferencejs@1.3.0/dist/inference.es.js'), e = new InferenceEngine(), w = await e.startWorkerByModelId(cfg.model, cfg.key); if (eng === p) engReady = true; return c => e.infer(w, c, [{ scoreThreshold: .2 }]); })();
+  const p = (async () => { const { InferenceEngine } = await import('https://cdn.jsdelivr.net/npm/inferencejs@1.3.0/dist/inference.es.js'), e = new InferenceEngine(), w = await newWorker(e); if (eng === p) engReady = true; return c => e.infer(w, c, [{ scoreThreshold: .2 }]); })();
   eng = p; p.catch(() => { if (eng === p) eng = null; }); return p;
 }
 async function detect(c) {
@@ -466,11 +474,19 @@ async function liveCode() {
   if (aiming()) try { const r = matchCode(await readCodes(shot(1280))); if (r) liveHit(r, tok); } catch {}
   setTimeout(liveCode, Math.max(120, performance.now() - t));
 }
-let last = '';
+let last = '', miss = 0; // miss：連續幾張沒認出來，用來給提示
 async function liveModel() {
   const tok = scanNo;
-  if (aiming() && engReady) { try { const L = await detect(shot(640)), id = sure(L) ? L[0].id : ''; if (id && id === last) liveHit({ id, how: `影像辨識 ${Math.round(L[0].conf * 100)}%` }, tok); last = tok === scanNo ? id : ''; } catch {} } else last = '';
-  setTimeout(liveModel, 100);
+  if (aiming() && engReady) try {
+    const L = await detect(shot(640)), top = L[0], two = top && top.conf >= .85 && L[1] && L[1].conf === top.conf;
+    if (tok === scanNo && aiming()) {
+      if (sure(L)) liveHit({ id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 一張就認定，不用等第二張
+      else if (two && last === top.id) { draw(); frozen = true; grab(); maybe = L.slice(0, 2); noteMsg = '這個外觀有兩種敷料，請確認是哪一種。'; openMenu(true); tip(); panel(); }
+      else miss++;
+      last = two ? top.id : '';
+    }
+  } catch {} else last = '';
+  setTimeout(liveModel, 30);
 }
 async function capture() {
   if (busy) return; busy = true; prog = 100; noteMsg = ''; maybe = []; const live = !!stream, tok = scanNo;
@@ -492,7 +508,7 @@ async function capture() {
 let scanNo = 0;
 function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.exp || r.how === '手動選擇' }; if (!hit.exp) Object.assign(hit, pick(p) || { lot: p.batches[0].lot, exp: p.batches[0].exp }); prog = 100; noteMsg = ''; tip(); panel(); draw(); jump('panel'); }
 const jump = id => { if (innerWidth <= 760 && !$('scan').hidden) $(id).scrollIntoView({ block: 'start' }); }; // 手機：結果與過期警告直接捲到眼前
-function reset(next) { scanNo++; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; maybe = []; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
+function reset(next) { scanNo++; miss = 0; last = ''; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; maybe = []; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
 
 // 三種狀態：還沒開始（顯示開始畫面）、範例、相機
 function mode() {
@@ -581,7 +597,7 @@ function stock() {
   $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
 }
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要等約 40 秒，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
+  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
   shareQR();
 }
 // 金鑰放在網址 # 後面，只留在瀏覽器，不會傳到網站伺服器
@@ -600,7 +616,7 @@ $('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); setv()
 function readCfg() { cfg = { model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
 $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return; const b = e.target, o = $('fr'), say = (s, bad) => { o.hidden = false; o.className = 'alert' + (bad ? ' bad' : ''); o.textContent = s; };
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
-  b.disabled = true; say('下載模型中，第一次約 40 秒。');
+  b.disabled = true; say('下載模型中，約需半分鐘。');
   try { const im = new Image(); im.src = SHOTS[0].src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); const L = await detect(c); say(L.length ? `連線成功。用「${byId(SHOTS[0].id).name}」樣品照測試，辨識為：${byId(L[0].id).name}（${Math.round(L[0].conf * 100)}%）。` : '連線成功。測試用的是包裝照片，這個模型學的是拆開後的敷料，所以沒有認出品項是正常的。'); } catch (x) { say(x.message, 1); } b.disabled = false; });
 $('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const old = recs; recs = []; save('recs', recs); if (hit) hit.done = null; panel(); toast('已清空使用紀錄', () => { recs = old; save('recs', recs); panel(); }); } });
 
