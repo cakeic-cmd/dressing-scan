@@ -127,6 +127,7 @@ aside h3{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:5px
 .stock{grid-template-columns:64px minmax(0,1fr) 150px}
 .stock .bar{margin:0}
 .empty{border-top:1px solid var(--line);padding:44px 0;color:var(--mute)}
+.form+.form{margin-top:36px}#qr svg{display:block;width:min(280px,100%);height:auto;border:1px solid var(--line);border-radius:8px}
 .form{display:grid;gap:16px;max-width:520px}.form label{font-weight:500}.form label input{margin-top:5px;font-weight:400}.form small{color:var(--mute);font-weight:400}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#fff;border-radius:7px;padding:8px 10px 8px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 28px #0006;max-width:calc(100vw - 32px)}
 #toast button{background:none;border:0;color:var(--yellow)}
@@ -169,7 +170,7 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 <div class="end"><select id="pt" aria-label="病人"></select><button id="menuBtn" aria-expanded="false" aria-controls="menu">操作選單</button></div></div>
 <div class="mid">
 <div class="tip" role="status"><small id="tS"></small><b id="tT"></b><p id="tP"></p></div>
-<div id="start"><h2>掃描敷料</h2><p>用相機對準包裝上的條碼，拿穩就會自動辨識。</p><p id="camErr" role="alert" hidden></p><button class="go" data-a="cam">開啟相機</button><button data-a="demo">先看範例</button></div>
+<div id="start"><h2>掃描敷料</h2><p>對準敷料或包裝上的條碼，認出來就會自動顯示。</p><p id="camErr" role="alert" hidden></p><button class="go" data-a="cam">開啟相機</button><button data-a="demo">先看範例</button></div>
 <div class="glass"><div id="mB"><span>亮度</span><b></b><small>%</small></div><div id="mS"><span>清晰度</span><b></b><small>/ 100</small></div><div id="mT"><span>穩定度</span><b></b><small>%</small></div></div>
 </div>
 <div class="prog"><div><span id="pL">掃描完成度</span><b><span id="pN">0</span><small>%</small></b></div><div class="track" role="progressbar" aria-label="掃描完成度" aria-valuemin="0" aria-valuemax="100" id="pb"><i></i></div></div>
@@ -392,7 +393,7 @@ function measure() {
   if (M.s) hist.push(M.s); if (hist.length > 150) hist.shift();
   const ok = { b: M.b >= 25 && M.b <= 88, s: M.s >= 25, t: M.t >= 80 };
   [['mB', 'b'], ['mS', 's'], ['mT', 't']].forEach(([id, k]) => { $(id).querySelector('b').textContent = M[k]; $(id).classList.toggle('bad', !ok[k]); });
-  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = Math.min(100, prog + 4); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
+  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = stream && !engReady ? Math.min(90, prog + 10) : Math.min(100, prog + (stream ? 8 : 4)); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
   wave();
 }
 function setProg() { $('pN').textContent = prog; $('pb').firstElementChild.style.width = prog + '%'; $('pb').setAttribute('aria-valuenow', prog); }
@@ -405,7 +406,8 @@ function tip(ok) {
   else if (ok && !ok.b) s = M.b < 25 ? ['第 1 步', '光線太暗', '移到較亮的地方。'] : ['第 1 步', '光線太亮', '避開反光。'];
   else if (ok && !ok.s) s = ['第 1 步', '對準敷料包裝', '靠近一點，讓文字清楚。'];
   else if (ok && !ok.t) s = ['第 2 步', '拿穩手機', '畫面晃動，掃描會暫停。'];
-  else s = ['第 2 步', '保持不動', '畫面清楚穩定，完成後自動擷取。'];
+  else s = ['第 2 步', stream ? '辨識中，保持對準' : '保持不動', '認出來就會自動顯示。'];
+  if (stream && !hit && !busy && !noteMsg && cfg.key && !engReady) s = ['可以先掃條碼', '影像辨識準備中', '第一次約 40 秒，之後就是即時辨識。'];
   ['tS', 'tT', 'tP'].forEach((id, i) => { if ($(id).textContent !== s[i]) $(id).textContent = s[i]; }); setProg();
 }
 function wave() {
@@ -450,17 +452,34 @@ async function detect(c) {
   const best = {}; for (const z of L) for (const id of ALIAS[z.class] || [String(z.class).replace(/_(box|single)$/, '')]) if (byId(id)) best[id] = Math.max(best[id] || 0, z.confidence);
   return Object.entries(best).map(([id, conf]) => ({ id, conf })).sort((a, b) => b.conf - a.conf);
 }
+function matchCode(L) { for (const raw of L) { const q = gs1(raw), p = q.gtin && P.find(p => p.gtinBox === q.gtin || p.gtinPiece === q.gtin); if (p) return { id: p.id, lot: q.lot, exp: q.exp, how: '條碼' }; } return null; }
+const sure = L => L[0] && L[0].conf >= .8 && !(L[1] && L[0].conf - L[1].conf < .15);
+// 即時辨識：相機開著就一直讀，認出來立刻顯示。條碼和影像辨識同時進行
+const aiming = () => stream && vid.videoWidth && !hit && !busy && !frozen && !noteMsg && $('menu').hidden && !$('scan').hidden && !document.hidden;
+function shot(max) { const m = Math.min(1, max / Math.max(vid.videoWidth, vid.videoHeight)), c = document.createElement('canvas'); c.width = vid.videoWidth * m; c.height = vid.videoHeight * m; c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height); return c; }
+function liveHit(r, tok) { if (tok !== scanNo || !aiming()) return; draw(); frozen = true; grab(); navigator.vibrate?.(60); setHit(r); }
+async function liveCode() {
+  let t = performance.now(); const tok = scanNo;
+  if (aiming()) try { const r = matchCode(await readCodes(shot(1280))); if (r) liveHit(r, tok); } catch {}
+  setTimeout(liveCode, Math.max(120, performance.now() - t));
+}
+let last = '';
+async function liveModel() {
+  const tok = scanNo;
+  if (aiming() && engReady) { try { const L = await detect(shot(640)), id = sure(L) ? L[0].id : ''; if (id && id === last) liveHit({ id, how: `影像辨識 ${Math.round(L[0].conf * 100)}%` }, tok); last = tok === scanNo ? id : ''; } catch {} } else last = '';
+  setTimeout(liveModel, 100);
+}
 async function capture() {
   if (busy) return; busy = true; prog = 100; noteMsg = ''; maybe = []; const live = !!stream, tok = scanNo;
   if (live) { draw(); frozen = true; } tip(); mode(); let r = null, why = '';
   if (!live) { grab(); const s = SHOTS[shotI]; r = { id: s.id, lot: byId(s.id).batches[0].lot, exp: byId(s.id).batches[0].exp, how: '範例標註' }; }
   else {
     grab(); const full = document.createElement('canvas'); full.width = vid.videoWidth; full.height = vid.videoHeight; full.getContext('2d').drawImage(vid, 0, 0);
-    try { for (const raw of await readCodes(full)) { const q = gs1(raw), p = q.gtin && P.find(p => p.gtinBox === q.gtin || p.gtinPiece === q.gtin); if (p) { r = { id: p.id, lot: q.lot, exp: q.exp, how: '條碼' }; break; } } } catch {}
+    try { r = matchCode(await readCodes(full)); } catch {}
     if (!r && cfg.model && cfg.key) try {
       const L = await detect(full), top = L[0];
       // 夠有把握、而且沒有另一個很接近的品項，才自動帶入；否則列出候選給人選
-      if (top && top.conf >= .8 && !(L[1] && top.conf - L[1].conf < .15)) r = { id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` };
+      if (sure(L)) r = { id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` };
       else maybe = L.filter(z => z.conf >= .2).slice(0, 3);
     } catch (e) { why = e.message + ' '; }
   }
@@ -559,9 +578,22 @@ function stock() {
   $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
 }
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header><form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要等約 40 秒，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
+  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要等約 40 秒，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
+  shareQR();
 }
-$('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); toast('已儲存'); });
+// 金鑰放在網址 # 後面，只留在瀏覽器，不會傳到網站伺服器
+async function shareQR() {
+  const el = $('qr'); if (!el) return;
+  try {
+    if (!window.qrcode) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; s.integrity = 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname + '#k=' + cfg.key); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+  } catch { el.textContent = 'QR 碼載入失敗，請重新整理。'; }
+}
+function takeKey() {
+  const m = location.hash.match(/^#k=(rf_[\w-]+)$/); if (!m) return;
+  cfg.key = m[1]; save('cfg', cfg); history.replaceState(null, '', location.pathname); toast('影像辨識已自動設定好'); loadModel().catch(() => {});
+}
+$('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); setv(); toast('已儲存'); });
 function readCfg() { cfg = { model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
 $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return; const b = e.target, o = $('fr'), say = (s, bad) => { o.hidden = false; o.className = 'alert' + (bad ? ' bad' : ''); o.textContent = s; };
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
@@ -576,7 +608,7 @@ function view(v) {
   ({ list, stock, set: setv }[v] || (() => { size(); draw(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); });
-$('pt').innerHTML = ptOpts(); srcTag(); tip(); panel(); view('scan'); setInterval(measure, 200); loop();
+$('pt').innerHTML = ptOpts(); srcTag(); tip(); panel(); view('scan'); setInterval(measure, 200); loop(); takeKey(); liveCode(); liveModel(); if (cfg.key) loadModel().catch(() => {}); addEventListener('hashchange', takeKey);
 }
 </script>
 </body>
