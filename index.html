@@ -424,8 +424,8 @@ async function readCodes(c) {
   return a.map(x => x.rawValue).sort((x, y) => !!gs1(y).exp - !!gs1(x).exp); // 有效期的條碼優先
 }
 // 影像辨識：類別名稱可以是品項代碼（可加 _box／_single），或 Roboflow 專案用的英文縮寫
-// WTDB／WTDS 還沒確認是透明敷料還是人工皮，所以一律列出候選給人選，不自動帶入
-const WT = ['cvs-film', 'cvs-hc10', 'cvs-hc78'], ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': WT, 'CVS WTDS': WT, HAWDG: ['hd-ac01'], HWDHB: ['hd-wd21'], SRS: ['nuva'] };
+// WTDB = 人工皮大片、WTDS = 人工皮小片（使用者 2026-12-23 確認）
+const ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': ['cvs-hc10'], 'CVS WTDS': ['cvs-hc78'], HAWDG: ['hd-ac01'], HWDHB: ['hd-wd21'], SRS: ['nuva'] };
 // 模型下載到這台裝置執行（inferencejs），照片不會上傳
 let eng = null, engId = '', engReady = false;
 const limit = (p, ms, msg) => { let tm; return Promise.race([p, new Promise((_, no) => { tm = setTimeout(() => no(Error(msg)), ms); })]).finally(() => clearTimeout(tm)); };
