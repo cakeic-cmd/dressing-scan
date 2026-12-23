@@ -389,7 +389,7 @@ function measure() {
 function setProg() { $('pN').textContent = prog; $('pb').firstElementChild.style.width = prog + '%'; $('pb').setAttribute('aria-valuenow', prog); }
 function tip(ok) {
   let s;
-  if (busy) s = ['第 2 步', '辨識中', '請稍候。'];
+  if (busy) s = ['第 2 步', '辨識中', stream && cfg.key && !engReady ? '第一次要下載辨識模型，約 40 秒。' : '請稍候。'];
   else if (hit) s = hit.done ? ['完成', '已加入清單', '按「掃描下一個」繼續。'] : ['第 3 步', '確認品項', '核對名稱、尺寸與效期，再加入清單。'];
   else if (frozen) s = ['已暫停', '畫面定格中', '按「繼續」恢復即時影像。'];
   else if (noteMsg) s = ['需要你選擇', '沒有認出品項', '從操作選單選擇品項，或再拍一次。'];
@@ -424,15 +424,21 @@ async function readCodes(c) {
   return a.map(x => x.rawValue).sort((x, y) => !!gs1(y).exp - !!gs1(x).exp); // 有效期的條碼優先
 }
 // 影像辨識：類別名稱可以是品項代碼（可加 _box／_single），或 Roboflow 專案用的英文縮寫
-const ALIAS = { 'CVS ENSD': 'cvs-emulsion', 'CVS WTDB': 'cvs-film', 'CVS WTDS': 'cvs-film', HAWDG: 'hd-ac01', HWDHB: 'hd-wd21', SRS: 'nuva' };
+// WTDB／WTDS 還沒確認是透明敷料還是人工皮，所以一律列出候選給人選，不自動帶入
+const WT = ['cvs-film', 'cvs-hc10', 'cvs-hc78'], ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': WT, 'CVS WTDS': WT, HAWDG: ['hd-ac01'], HWDHB: ['hd-wd21'], SRS: ['nuva'] };
+// 模型下載到這台裝置執行（inferencejs），照片不會上傳
+let eng = null, engId = '', engReady = false;
+const limit = (p, ms, msg) => { let tm; return Promise.race([p, new Promise((_, no) => { tm = setTimeout(() => no(Error(msg)), ms); })]).finally(() => clearTimeout(tm)); };
+function loadModel() {
+  const id = cfg.model + '|' + cfg.key; if (eng && engId === id) return eng;
+  engId = id; engReady = false;
+  const p = (async () => { const { InferenceEngine } = await import('https://cdn.jsdelivr.net/npm/inferencejs@1.3.0/dist/inference.es.js'), e = new InferenceEngine(), w = await e.startWorkerByModelId(cfg.model, cfg.key); if (eng === p) engReady = true; return c => e.infer(w, c, [{ scoreThreshold: .2 }]); })();
+  eng = p; p.catch(() => { if (eng === p) eng = null; }); return p;
+}
 async function detect(c) {
-  const m = Math.min(1, 1280 / Math.max(c.width, c.height)), k = document.createElement('canvas'); k.width = c.width * m; k.height = c.height * m; k.getContext('2d').drawImage(c, 0, 0, k.width, k.height);
-  let q; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 20000);
-  try {
-    q = await fetch(`https://serverless.roboflow.com/${cfg.model}?api_key=${encodeURIComponent(cfg.key)}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: k.toDataURL('image/jpeg', .8).split(',')[1], signal: ac.signal });
-  } catch { throw Error('影像辨識連不上，請檢查網路、模型 ID 和金鑰。'); } finally { clearTimeout(tm); }
-  if (!q.ok) throw Error(q.status === 401 || q.status === 403 ? '影像辨識的金鑰不正確。' : q.status === 404 ? '找不到這個模型版本。' : `影像辨識回應錯誤（${q.status}）。`);
-  const best = {}; for (const z of (await q.json()).predictions || []) { const id = ALIAS[z.class] || String(z.class).replace(/_(box|single)$/, ''); if (byId(id)) best[id] = Math.max(best[id] || 0, z.confidence); }
+  let run; try { run = await limit(loadModel(), 90000, 'slow'); } catch (e) { throw Error(e.message === 'slow' ? '辨識模型還在下載，請稍後再試。' : '辨識模型載入失敗，請檢查網路、模型 ID 和金鑰。'); }
+  let L; try { L = await limit(run(await createImageBitmap(c)), 20000, 'slow'); } catch { eng = null; throw Error('這台裝置無法執行影像辨識。'); }
+  const best = {}; for (const z of L) for (const id of ALIAS[z.class] || [String(z.class).replace(/_(box|single)$/, '')]) if (byId(id)) best[id] = Math.max(best[id] || 0, z.confidence);
   return Object.entries(best).map(([id, conf]) => ({ id, conf })).sort((a, b) => b.conf - a.conf);
 }
 async function capture() {
@@ -445,7 +451,7 @@ async function capture() {
     if (!r && cfg.model && cfg.key) try {
       const L = await detect(full), top = L[0];
       // 夠有把握、而且沒有另一個很接近的品項，才自動帶入；否則列出候選給人選
-      if (top && top.conf >= .6 && !(L[1] && top.conf - L[1].conf < .15)) r = { id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` };
+      if (top && top.conf >= .8 && !(L[1] && top.conf - L[1].conf < .15)) r = { id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` };
       else maybe = L.filter(z => z.conf >= .2).slice(0, 3);
     } catch (e) { why = e.message + ' '; }
   }
@@ -491,7 +497,7 @@ $('panel').addEventListener('click', e => { const a = e.target.closest('[data-a]
 // ---------- 相機 ----------
 async function startCam() {
   if (!navigator.mediaDevices?.getUserMedia) return toast('這個瀏覽器不能使用相機，請改用 https 網址');
-  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } } }); vid.srcObject = stream; await vid.play(); reset(); lib().catch(() => {}); }
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } } }); vid.srcObject = stream; await vid.play(); reset(); lib().catch(() => {}); if (cfg.key) loadModel().catch(() => {}); }
   catch { stopCam(); toast('無法開啟相機，請允許相機權限'); } srcTag();
 }
 function stopCam() { stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null; reset(); srcTag(); }
@@ -531,13 +537,13 @@ function stock() {
   $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
 }
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header><form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才把照片傳到 Roboflow 辨識。目前的模型認得拆開後的敷料：CVS 不沾黏油紗、CVS 防水透明敷料、赫麗敷水膠、疤痕貼。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
+  $('set').innerHTML = `<header><h1>設定</h1></header><form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要等約 40 秒，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
 }
 $('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); toast('已儲存'); });
 function readCfg() { cfg = { model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
 $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return; const b = e.target, o = $('fr'), say = (s, bad) => { o.hidden = false; o.className = 'alert' + (bad ? ' bad' : ''); o.textContent = s; };
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
-  b.disabled = true; say('連線中，第一次可能要等 20 秒。');
+  b.disabled = true; say('下載模型中，第一次約 40 秒。');
   try { const im = new Image(); im.src = SHOTS[0].src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); const L = await detect(c); say(L.length ? `連線成功。用「${byId(SHOTS[0].id).name}」樣品照測試，辨識為：${byId(L[0].id).name}（${Math.round(L[0].conf * 100)}%）。` : '連線成功。測試用的是包裝照片，這個模型學的是拆開後的敷料，所以沒有認出品項是正常的。'); } catch (x) { say(x.message, 1); } b.disabled = false; });
 $('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const old = recs; recs = []; save('recs', recs); if (hit) hit.done = null; panel(); toast('已清空使用紀錄', () => { recs = old; save('recs', recs); panel(); }); } });
 
