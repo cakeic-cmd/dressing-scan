@@ -436,9 +436,9 @@ async function readCodes(c) {
   return a.map(x => x.rawValue).sort((x, y) => !!gs1(y).exp - !!gs1(x).exp); // 有效期的條碼優先
 }
 // 影像辨識：類別名稱可以是品項代碼（可加 _box／_single），或 Roboflow 專案用的英文縮寫
-// WTDS = 人工皮小片。WTDB：使用者說是人工皮大片，但訓練照片是印著 STEP 的八角形背紙，跟透明敷料的包裝照相同；
-// 而且沒學過的包裝常被誤認成 WTDB，所以列出兩個候選給人確認，不自動帶入
-const ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': ['cvs-film', 'cvs-hc10'], 'CVS WTDS': ['cvs-hc78'], HAWDG: ['hd-ac01'], HWDHB: ['hd-wd21'], SRS: ['nuva'] };
+// WTDS = 人工皮小片。WTDB = 防水透明敷料：訓練照片是印著 STEP 的八角形背紙，跟包裝照（正面印 Waterproof Transparent Dressing）相同
+// 沒學過的包裝最常被誤認成 WTDB，所以即時辨識時這一類要連續兩張一致才顯示
+const ALIAS = { 'CVS ENSD': ['cvs-emulsion'], 'CVS WTDB': ['cvs-film'], 'CVS WTDS': ['cvs-hc78'], HAWDG: ['hd-ac01'], HWDHB: ['hd-wd21'], SRS: ['nuva'] };
 // 模型下載到這台裝置執行（inferencejs），照片不會上傳
 let eng = null, engId = '', engReady = false;
 const limit = (p, ms, msg) => { let tm; return Promise.race([p, new Promise((_, no) => { tm = setTimeout(() => no(Error(msg)), ms); })]).finally(() => clearTimeout(tm)); };
@@ -478,12 +478,11 @@ let last = '', miss = 0; // miss：連續幾張沒認出來，用來給提示
 async function liveModel() {
   const tok = scanNo;
   if (aiming() && engReady) try {
-    const L = await detect(shot(640)), top = L[0], two = top && top.conf >= .85 && L[1] && L[1].conf === top.conf;
+    const L = await detect(shot(640)), top = L[0], id = sure(L) ? top.id : '';
     if (tok === scanNo && aiming()) {
-      if (sure(L)) liveHit({ id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 一張就認定，不用等第二張
-      else if (two && last === top.id) { draw(); frozen = true; grab(); maybe = L.slice(0, 2); noteMsg = '這個外觀有兩種敷料，請確認是哪一種。'; openMenu(true); tip(); panel(); }
-      else miss++;
-      last = two ? top.id : '';
+      if (id && (id !== 'cvs-film' || id === last)) liveHit({ id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 一張就認定
+      else if (!id) miss++;
+      last = id;
     }
   } catch {} else last = '';
   setTimeout(liveModel, 30);
