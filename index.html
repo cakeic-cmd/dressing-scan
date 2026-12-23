@@ -157,12 +157,20 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{min-height:50px}.big{min-height:54px;font-size:17px;font-weight:700}.lk{border:0;color:var(--mute)}
 .old{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:8px 0}.old>span:first-child{flex:1}.old small{display:block;color:var(--mute);font-size:13px}.old button{flex:none}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.bar2 .go{flex:1;max-width:260px}
-.paper{border:1px solid var(--line);border-radius:6px;padding:clamp(16px,4vw,34px);max-width:760px!important}.paper h1{font-size:25px;font-weight:700;text-align:center;margin-bottom:14px}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin:0 0 14px}.who div{display:flex;gap:10px}.who dt{color:var(--mute);flex:none}.who dd{margin:0;white-space:nowrap}@media(max-width:480px){.who{grid-template-columns:1fr}}
-.paper table{width:100%;border-collapse:collapse;font-size:14.5px}.paper th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 4px;white-space:nowrap}.paper td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top}.paper td small{display:block;color:var(--mute);font-size:13px}.paper .r{text-align:right}.paper tr{break-inside:avoid}
-.tt{margin:12px 0 0 auto;width:min(270px,100%)}.tt p{display:flex;justify-content:space-between;padding:3px 0}.tt .all{border-top:2px solid var(--ink);margin-top:5px;padding-top:7px;align-items:baseline}.tt .all b{font-size:25px}
-.sg{display:flex;gap:26px;margin-top:44px}.sg span{flex:1;border-top:1px solid var(--ink);padding-top:5px;font-size:13.5px}.ft{margin-top:18px;font-size:13px;color:var(--mute)}
-@media print{@page{margin:14mm}html,body,#app{display:block;height:auto;background:#fff;padding:0}nav,.np,#toast,#sheet,#vid,.view:not(#bill){display:none!important}.page{height:auto;min-height:0;overflow:visible;padding:0}.paper{border:0;padding:0;max-width:none!important}}
+.cost .due{border-top:1px solid var(--line);margin-top:3px;padding-top:6px;font-weight:700}.cost .due dd{font-size:21px}
+.paper{--g:#1d4e5f;border:1px solid var(--line);border-radius:4px;padding:clamp(14px,3.5vw,38px);max-width:820px!important;font-size:14.5px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-bottom:2.5px solid var(--g);padding-bottom:11px}
+.hd .ho{font-size:18px;font-weight:700;color:var(--g);line-height:1.3}.hd .dp{font-size:13.5px}.ti{text-align:center}.paper h1{font-size:23px;font-weight:700;letter-spacing:.08em;line-height:1.35}.ti p{font-size:13px;color:var(--mute)}
+.no{text-align:right}.bc{display:block;width:100%;max-width:240px;height:36px;margin-left:auto}.no span{font-size:13px;letter-spacing:.05em}
+.who{display:grid;grid-template-columns:repeat(3,1fr);margin:13px 0;border:1px solid #9aa5ab;border-width:1px 0 0 1px}.who div{display:grid;grid-template-columns:78px 1fr;border:1px solid #9aa5ab;border-width:0 1px 1px 0}.who dt{background:#eaf0f2;padding:6px 8px;font-size:13px;white-space:nowrap}.who dd{margin:0;padding:5px 9px;font-weight:500;white-space:nowrap}
+.paper table{width:100%;border-collapse:collapse}.paper th{background:var(--g);color:#fff;font-weight:500;font-size:13.5px;text-align:left;padding:7px 8px;white-space:nowrap}.paper td{border:1px solid #9aa5ab;border-width:0 0 1px;padding:7px 8px;vertical-align:top}.paper td small{display:block;color:var(--mute);font-size:12.5px}.paper .r{text-align:right;white-space:nowrap}.paper .c{text-align:center;white-space:nowrap}.paper tr{break-inside:avoid}
+.due2{display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px solid var(--g);border-radius:3px;margin-top:13px;padding:9px 14px}.due2 p:last-child{display:flex;align-items:baseline;gap:14px;white-space:nowrap;font-weight:700}.due2 b{font-size:27px}
+.nt{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:13px;align-items:end;break-inside:avoid}.nt ol{margin:0;padding-left:19px;font-size:13px;line-height:1.65}.sg{display:flex;gap:16px}.sg span{flex:1;border-top:1px solid var(--ink);padding-top:4px;font-size:13px}
+.cut{border-top:1.5px dashed #7d878c;margin:30px 0 26px!important;text-align:center;height:0}.cut span{position:relative;top:-11px;background:#fff;padding:0 12px;font-size:12.5px;color:var(--mute)}
+.stub{break-inside:avoid}.s2{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:stretch;margin-top:13px}.s2 .who{margin:0;grid-template-columns:1fr 1fr}.s2 .am{grid-column:1/-1}.s2 .am dd{font-size:21px;font-weight:700}.st2{border:1px solid #9aa5ab;display:grid;place-items:center;color:#8b959a;font-size:13.5px;min-height:96px}
+.ft{margin-top:16px!important;font-size:12.5px;color:var(--mute);text-align:center}
+@media screen and (max-width:640px){.hd{grid-template-columns:1fr 1fr}.ti{grid-column:1/-1;grid-row:1}.who,.s2 .who{grid-template-columns:1fr}.paper td,.paper th{padding:7px 4px}.paper table{font-size:13.5px}.due2{display:block}.due2 p:last-child{justify-content:space-between}.nt,.s2{grid-template-columns:1fr}.nt .sg{margin-top:26px}}
+@media print{@page{size:A4;margin:12mm 13mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body,#app{display:block;height:auto;background:#fff;padding:0}nav,.np,#toast,#sheet,#vid,.view:not(#bill){display:none!important}.page{height:auto;min-height:0;overflow:visible;padding:0}.paper{border:0;padding:0;max-width:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -353,6 +361,8 @@ const save = (k, v) => { try { localStorage.setItem('dscan.' + k, JSON.stringify
 const P = SEED.products, byId = id => P.find(p => p.id === id), pad = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const money = n => Number(n).toLocaleString('zh-TW');
+// 計價規則（跟原本的計價網站相同）：只有自費要跟病人收；健保特材向健保申報，一般含在處置費
+const due = (b, n) => b === '自費' ? n : 0, amt = (b, n) => b === '自費' ? money(n) : b === '健保特材' ? '健保申報' : '含處置費';
 const COL = { 一般: '#9cc6e6', 健保特材: '#3f8f5b', 自費: '#2f78b7' };
 let recs = load('recs', null), pt = load('pt', SEED.patients[0].mrn), cfg = load('cfg', { model: '-ucoql/dressing-rhm0g-1-rfdetr-small-t1', key: '' });
 recs = (recs || []).filter(r => !/^s\d$/.test(r.id)); // 舊版內建的範例紀錄不算進帳單
@@ -526,13 +536,13 @@ function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.ex
 let sheetOff = false;
 function sheet() {
   const el = $('sheet'); el.hidden = !hit || sheetOff; if (el.hidden) return;
-  const p = hit.p, bad = hit.exp < today(), alt = pick(p), L = mine(), sum = L.reduce((n, r) => n + byId(r.pid).price * r.qty, 0), who = SEED.patients.find(x => x.mrn === pt);
+  const p = hit.p, bad = hit.exp < today(), alt = pick(p), L = mine(), sum = L.reduce((n, r) => n + due(byId(r.pid).billing, byId(r.pid).price * r.qty), 0), who = SEED.patients.find(x => x.mrn === pt);
   el.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="shT">` + (hit.done
-    ? `<p class="st ok" id="shT" tabindex="-1">✓ 已加入帳單</p><h2>${esc(p.name)} × ${hit.qty}</h2><p class="tot"><span>${esc(who.name)}・共 ${L.length} 項</span><b class="n">NT$ ${money(sum)}</b></p><button class="go" data-a="next">繼續掃描</button><button class="big" data-a="bill">列印帳單</button><button class="lk" data-a="undo">取消這一筆</button>`
+    ? `<p class="st ok" id="shT" tabindex="-1">✓ 已加入帳單</p><h2>${esc(p.name)} × ${hit.qty}</h2><p class="tot"><span>${esc(who.name)}・共 ${L.length} 項</span><b class="n">NT$ ${money(sum)}</b></p><button class="go" data-a="next">繼續掃描</button><button class="big" data-a="bill">輸出繳費單</button><button class="lk" data-a="undo">取消這一筆</button>`
     : `<p class="st${bad || hit.block ? ' bad' : ' ok'}" id="shT" tabindex="-1">${bad ? '這一批已過期，不可使用' : hit.block ? '這一批庫存不足' : hit.how === '手動選擇' ? '✓ 已選擇品項' : '✓ 掃描完成'}</p><button class="shut" data-a="shut" aria-label="關閉，看詳細資料">×</button><h2>${esc(p.name)}</h2><p class="mute">${esc(p.size)}</p>
 <p class="mute">批號 <span class="n">${esc(hit.lot)}</span>・效期 <span class="n">${esc(hit.exp)}</span></p>${hit.guess && !bad ? '<p class="alert warnb"><b>批號和效期來自庫存資料，請看包裝上的日期。</b></p>' : ''}<p class="mute sm">${esc(p.billing)}・${esc(hit.how)}</p>
-<div class="tot"><div class="qty"><button data-a="q-" aria-label="減少"${hit.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${hit.qty}</span><button data-a="q+" aria-label="增加">＋</button></div><b class="n">${p.price ? 'NT$ ' + money(p.price * hit.qty) : '含處置費'}</b></div>
-${bad && alt ? `<button class="go" data-a="alt">改用批號 ${esc(alt.lot)}（${esc(alt.exp)}）</button>` : `<button class="go" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}<div class="two"><button data-a="wrong">不是這個</button><button data-a="re">重新掃描</button></div>`) + '</div>';
+<div class="tot"><div class="qty"><button data-a="q-" aria-label="減少"${hit.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${hit.qty}</span><button data-a="q+" aria-label="增加">＋</button></div><b class="n">${p.billing === '自費' ? 'NT$ ' : ''}${amt(p.billing, p.price * hit.qty)}</b></div>
+${bad && alt ? `<button class="go" data-a="alt">改用批號 ${esc(alt.lot)}（${esc(alt.exp)}）</button>` : `<button class="go" data-a="addgo"${hit.block ? ' disabled' : ''}>加入，繼續掃描</button><button class="big" data-a="addbill"${hit.block ? ' disabled' : ''}>加入並輸出繳費單</button>`}<div class="two"><button data-a="wrong">不是這個</button><button data-a="re">重新掃描</button></div>`) + '</div>';
 }
 const jump = id => { if (innerWidth <= 760 && !$('scan').hidden) $(id).scrollIntoView({ block: 'start' }); }; // 手機：結果與過期警告直接捲到眼前
 function reset(next) { scanNo++; miss = 0; last = ''; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
@@ -553,17 +563,17 @@ function panel() {
     const known = p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp), room = known ? left(p, known) : n; hit.block = bad || room < hit.qty;
     h = hit.done ? `<p class="alert ok">已加入帳單，庫存已扣除。</p>` : bad ? `<div class="alert bad"><b>這一批已過期，不可使用。</b>${alt ? `<button data-a="alt">改用批號 <span class="n">${esc(alt.lot)}</span></button>` : '<br>沒有其他可用批號。'}</div>` : room < 1 ? '<p class="alert bad"><b>這一批庫存不足。</b></p>' : `<p class="alert${hit.guess ? ' warnb' : ''}">${hit.guess ? '<b>效期與批號來自庫存資料，請看包裝上的日期。</b><br>' : '請核對包裝。'}資料來源：${esc(hit.how)}</p>`;
     h += shot + `<div><h2>${esc(p.name)}</h2><p class="mute">${esc(p.brand)}</p></div>
-<dl class="kv"><div><dt>類型</dt><dd>${esc(p.type)}</dd></div><div><dt>尺寸</dt><dd>${esc(p.size)}</dd></div><div><dt>批號</dt><dd class="n">${esc(hit.lot)}</dd></div><div><dt>效期</dt><dd class="n">${bad ? '<span class="mark">已過期</span> ' : ''}${esc(hit.exp)}</dd></div><div><dt>位置</dt><dd>${esc(p.loc)}</dd></div><div><dt>計價</dt><dd>${esc(p.billing)}　<span class="n">${p.price ? 'NT$ ' + money(p.price) : '含處置費'}</span></dd></div></dl>
+<dl class="kv"><div><dt>類型</dt><dd>${esc(p.type)}</dd></div><div><dt>尺寸</dt><dd>${esc(p.size)}</dd></div><div><dt>批號</dt><dd class="n">${esc(hit.lot)}</dd></div><div><dt>效期</dt><dd class="n">${bad ? '<span class="mark">已過期</span> ' : ''}${esc(hit.exp)}</dd></div><div><dt>位置</dt><dd>${esc(p.loc)}</dd></div><div><dt>計價</dt><dd>${esc(p.billing)}　<span class="n">${p.billing === '自費' ? 'NT$ ' : ''}${amt(p.billing, p.price)}</span></dd></div></dl>
 <div><h3>總覽</h3>${bar('影像品質', qual + '%', qual)}${bar('可用庫存', `${n} 片，安全量 ${p.safety}`, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>
 <div><h3>用途與注意</h3><p style="font-size:14px;margin-top:6px">${esc(p.use)}${p.caution ? `<br><b>${esc(p.caution)}</b>` : ''}</p></div>`;
   } else h = `<p class="alert${noteMsg ? ' bad' : ''}">${noteMsg ? esc(noteMsg) : '只辨識敷料，不判斷傷口。'}</p>${shot}<div><h2>即時量測</h2><p class="mute">對準包裝，完成後會自動顯示品項、效期與庫存。</p></div><div><h3>影像來源</h3><p style="font-size:14px;margin:6px 0 10px">${stream ? '目前使用這台裝置的相機。' : demo ? '目前播放 7 張樣品實拍照片，不是真的在掃描。' : '尚未開始。'}</p><button style="width:100%" data-a="cam">${stream ? '改用範例影像' : '開啟相機'}</button></div>`;
-  if (hit || stream || demo) h += `<div class="acts">${hit ? `<button data-a="re">重新掃描</button><button data-a="next">掃描下一個</button>${hit.done ? '<button class="dark w" data-a="bill">列印帳單</button>' : `<button class="dark w" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}` : `<button data-a="freeze">${frozen ? '繼續' : '定格'}</button><button data-a="${noteMsg ? 're' : 'snap'}">${noteMsg ? '再拍一次' : '立即擷取'}</button><button class="dark w" data-a="next">${stream ? '重新掃描' : '換下一個樣品'}</button>`}</div>`;
+  if (hit || stream || demo) h += `<div class="acts">${hit ? `<button data-a="re">重新掃描</button><button data-a="next">掃描下一個</button>${hit.done ? '<button class="dark w" data-a="bill">輸出繳費單</button>' : `<button class="dark w" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}` : `<button data-a="freeze">${frozen ? '繼續' : '定格'}</button><button data-a="${noteMsg ? 're' : 'snap'}">${noteMsg ? '再拍一次' : '立即擷取'}</button><button class="dark w" data-a="next">${stream ? '重新掃描' : '換下一個樣品'}</button>`}</div>`;
   el.innerHTML = h; if (hit ? !hit.noimg : noteMsg) $('sc').getContext('2d').drawImage(snapC, 0, 0); el.scrollTop = 0; cost(); sheet();
 }
 const bar = (l, v, w, c = '') => `<div class="bar ${c}"><div><span>${l}</span><span class="n">${v}</span></div><p><i style="width:${Math.max(0, Math.min(100, w))}%"></i></p></div>`;
 function cost() {
-  const t = { 一般: 0, 健保特材: 0, 自費: 0 }; mine().forEach(r => { const p = byId(r.pid); t[p.billing] += p.price * r.qty; }); const all = Object.values(t).reduce((a, b) => a + b, 0), C = 2 * Math.PI * 34; let o = 0;
-  $('cost').innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke-width="13" transform="rotate(-90 42 42)"><circle cx="42" cy="42" r="34" stroke="#e8ebec"/>${Object.entries(t).map(([k, v]) => { const l = all ? v / all * C : 0, s = l ? `<circle cx="42" cy="42" r="34" stroke="${COL[k]}" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-o}"/>` : ''; o += l; return s; }).join('')}</g></svg><dl>${Object.entries(t).map(([k, v]) => `<div style="--c:${COL[k]}"><dt>${k}</dt><dd>${money(v)}</dd></div>`).join('')}<div style="border-top:1px solid var(--line);padding-top:3px"><span style="white-space:nowrap">合計</span><dd>NT$ ${money(all)}</dd></div></dl>`;
+  let self = 0, nhi = 0, gen = 0; mine().forEach(r => { const p = byId(r.pid); if (p.billing === '自費') self += p.price * r.qty; else if (p.billing === '健保特材') nhi += r.qty; else gen += r.qty; });
+  $('cost').innerHTML = `<dl><div style="--c:${COL.自費}"><dt>自費</dt><dd>NT$ ${money(self)}</dd></div><div style="--c:${COL.健保特材}"><dt>健保申報</dt><dd>${nhi} 片</dd></div><div style="--c:${COL.一般}"><dt>含處置費</dt><dd>${gen} 片</dd></div><div class="due"><span>病人應繳</span><dd>NT$ ${money(self)}</dd></div></dl>`;
   $('cnt').textContent = mine().length || '';
 }
 $('scan').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
@@ -582,7 +592,9 @@ $('scan').addEventListener('click', e => { const a = e.target.closest('[data-a]'
   if (a === 'q-' && hit.qty > 1) { hit.qty--; panel(); }
   if (a === 'q+') { const k = hit.p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp); if ((k ? left(hit.p, k) : avail(hit.p)) <= hit.qty) return toast('這一批庫存不足'); hit.qty++; panel(); }
   if (a === 'undo' && hit.done) { recs = recs.filter(x => x.id !== hit.done); save('recs', recs); hit.done = null; tip(); panel(); toast('已取消這一筆'); }
-  if (a === 'add' && !hit.done && !hit.block) { const r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); hit.done = r.id; sheetOff = false; tip(); panel(); $('shT').focus({ preventScroll: true }); } });
+  if (['add', 'addgo', 'addbill'].includes(a) && !hit.done && !hit.block) { const r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); hit.done = r.id; if (a === 'addbill') return bill();
+    if (a === 'addgo') { const n = hit.p.name + ' × ' + hit.qty; reset(true); return toast('已加入：' + n, () => { recs = recs.filter(x => x.id !== r.id); save('recs', recs); panel(); if (!$('list').hidden) list(); }); }
+    sheetOff = false; tip(); panel(); $('shT').focus({ preventScroll: true }); } });
 
 // ---------- 相機 ----------
 async function startCam() {
@@ -612,33 +624,44 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden)
 // ---------- 清單／庫存／設定 ----------
 const thumb = p => { const s = SHOTS.find(s => s.id === p.id); return s ? `<img src="${s.src}" alt="">` : `<div class="ph">${esc(p.type.slice(0, 2))}</div>`; };
 function list() {
-  const L = mine(), w = SEED.patients.find(p => p.mrn === pt), t = L.reduce((n, r) => n + byId(r.pid).price * r.qty, 0), self = L.reduce((n, r) => n + (byId(r.pid).billing === '自費' ? byId(r.pid).price * r.qty : 0), 0);
-  $('list').innerHTML = `<header><div><h1>${esc(w.name)}的帳單</h1><p class="mute">${esc(w.bed)}・病歷號 <span class="n">${esc(w.mrn)}</span></p></div><div class="r"><select id="pt2" aria-label="病人" style="width:auto">${ptOpts()}</select><button data-l="csv"${L.length ? '' : ' disabled'}>匯出 CSV</button><button class="dark" data-l="bill"${L.length ? '' : ' disabled'}>列印帳單</button></div></header>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="item">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.billing)}・批號 ${esc(r.lot)}・效期 <span class="n">${esc(r.exp)}</span></small></div><div class="qty"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><div class="amt">${money(p.price * r.qty)}</div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">×</button></div>`; }).join('') + `<div class="sum"><span>自費 <span class="n">NT$ ${money(self)}</span></span><span>合計　<strong>NT$ ${money(t)}</strong></span></div>` : '<p class="empty">還沒有項目。掃描敷料後會出現在這裡。</p>') + (bills.length ? `<h2 style="font-size:18px;margin:26px 0 8px">已完成的帳單</h2>` + bills.slice(-20).reverse().map(b => `<div class="old"><span><b>${esc(b.name)}</b><small class="n">${esc(b.no)}・${new Date(b.t).toLocaleString('zh-TW')}</small></span><span class="n">NT$ ${money(b.rows.reduce((n, x) => n + x.price * x.qty, 0))}</span><button data-l="old" data-id="${esc(b.no)}">再印一次</button></div>`).join('') : '') + '<p class="mute" style="font-size:13.5px;margin-top:14px">病人、計價類別與庫存是示範資料。價格是網路市價，不是醫院的收費標準。</p>';
+  const L = mine(), w = SEED.patients.find(p => p.mrn === pt), self = L.reduce((n, r) => n + (byId(r.pid).billing === '自費' ? byId(r.pid).price * r.qty : 0), 0);
+  $('list').innerHTML = `<header><div><h1>${esc(w.name)}的帳單</h1><p class="mute">${esc(w.bed)}・病歷號 <span class="n">${esc(w.mrn)}</span></p></div><div class="r"><select id="pt2" aria-label="病人" style="width:auto">${ptOpts()}</select><button data-l="csv"${L.length ? '' : ' disabled'}>匯出 CSV</button><button class="dark" data-l="bill"${L.length ? '' : ' disabled'}>輸出繳費單</button></div></header>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="item">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.billing)}・批號 ${esc(r.lot)}・效期 <span class="n">${esc(r.exp)}</span></small></div><div class="qty"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><div class="amt">${amt(p.billing, p.price * r.qty)}</div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">×</button></div>`; }).join('') + `<div class="sum"><span>病人應繳　<strong>NT$ ${money(self)}</strong></span></div>` : '<p class="empty">還沒有項目。掃描敷料後會出現在這裡。</p>') + (bills.length ? `<h2 style="font-size:18px;margin:26px 0 8px">已完成的帳單</h2>` + bills.slice(-20).reverse().map(b => `<div class="old"><span><b>${esc(b.name)}</b><small class="n">${esc(b.no)}・${new Date(b.t).toLocaleString('zh-TW')}</small></span><span class="n">NT$ ${money(b.rows.reduce((n, x) => n + due(x.billing, x.price * x.qty), 0))}</span><button data-l="old" data-id="${esc(b.no)}">再印一次</button></div>`).join('') : '') + '<p class="mute" style="font-size:13.5px;margin-top:14px">病人、計價類別與庫存是示範資料。價格是網路市價，不是醫院的收費標準。</p>';
 }
 const ptOpts = () => SEED.patients.map(p => `<option value="${p.mrn}"${p.mrn === pt ? ' selected' : ''}>${esc(p.name)}・${esc(p.bed)}</option>`).join('');
 function setPt(v) { pt = v; save('pt', pt); $('pt').innerHTML = ptOpts(); cost(); if (!$('list').hidden) list(); }
 $('pt').onchange = e => setPt(e.target.value);
 $('list').addEventListener('change', e => { if (e.target.id === 'pt2') setPt(e.target.value); });
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const a = b.dataset.l, r = recs.find(x => x.id === b.dataset.id);
-  if (a === 'csv') { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['時間', '病歷號', '品項', '批號', '效期', '計價類別', '數量', '單價', '小計'], ...mine().map(r => { const p = byId(r.pid); return [new Date(r.t).toLocaleString('zh-TW'), r.mrn, p.name, r.lot, r.exp, p.billing, r.qty, p.price, p.price * r.qty]; })]; const u = document.createElement('a'); u.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); u.download = `敷料清單_${today()}.csv`; u.click(); return; }
+  if (a === 'csv') { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['時間', '病歷號', '品項', '批號', '效期', '計價類別', '數量', '單價', '病人應繳'], ...mine().map(r => { const p = byId(r.pid); return [new Date(r.t).toLocaleString('zh-TW'), r.mrn, p.name, r.lot, r.exp, p.billing, r.qty, p.price, due(p.billing, p.price * r.qty)]; })]; const u = document.createElement('a'); u.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); u.download = `敷料清單_${today()}.csv`; u.click(); return; }
   if (a === 'bill') return bill();
   if (a === 'old') return bill(bills.find(x => x.no === b.dataset.id));
   if (a === '-' && r.qty > 1) r.qty--;
   if (a === '+') { const p = byId(r.pid), k = p.batches.find(x => x.lot === r.lot && x.exp === r.exp); if (k && left(p, k) < 1) return toast('這一批庫存不足'); r.qty++; }
   if (a === 'x') { const i = recs.indexOf(r); recs.splice(i, 1); toast('已移除', () => { recs.splice(i, 0, r); save('recs', recs); list(); panel(); }); if (hit && hit.done === r.id) hit.done = null; }
   save('recs', recs); list(); panel(); });
-// 帳單：先預覽，列印後按「完成」才結案；結案時把當下的品名和價格存下來，之後改價也不會變
+// 繳費單：先預覽，列印後按「完成」才結案；結案時把當下的品名和價格存下來，之後改價也不會變
 let cur = null;
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', D: 'nnnnwwnnw', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
+function code39(s) { let x = 10, b = ''; for (const c of `*${s}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) b += `<rect x="${x}" width="${w}" height="34"/>`; x += w; }); x++; } return `<svg class="bc" viewBox="0 0 ${x + 9} 34" preserveAspectRatio="none" role="img" aria-label="單號條碼 ${s}">${b}</svg>`; }
+function capital(n) { // 國字大寫金額
+  const D = '零壹貳參肆伍陸柒捌玖', g4 = v => { let o = '', z = false; [1000, 100, 10, 1].forEach((u, i) => { const d = Math.floor(v / u) % 10; if (d) { o += (z ? '零' : '') + D[d] + ['仟', '佰', '拾', ''][i]; z = false; } else if (o) z = true; }); return o; };
+  n = Math.round(n); if (!n) return '零元整'; const h = Math.floor(n / 1e4), l = n % 1e4; return (h ? g4(h) + '萬' : '') + (h && l && l < 1000 ? '零' : '') + g4(l) + '元整';
+}
 function bill(old) {
   if (!old && !mine().length) return toast('這位病人還沒有項目');
   const w = SEED.patients.find(p => p.mrn === pt), d = today().replace(/-/g, '');
   cur = old || { no: 'D' + d + '-' + String(bills.filter(b => b.no.startsWith('D' + d)).length + 1).padStart(3, '0'), t: Date.now(), mrn: w.mrn, name: w.name, bed: w.bed, ids: mine().map(r => r.id), rows: mine().map(r => { const p = byId(r.pid); return { name: p.name, size: p.size, lot: r.lot, exp: r.exp, billing: p.billing, qty: r.qty, price: p.price }; }) };
-  const by = {}; cur.rows.forEach(x => by[x.billing] = (by[x.billing] || 0) + x.qty * x.price); const all = Object.values(by).reduce((a, b) => a + b, 0);
+  const all = cur.rows.reduce((n, x) => n + due(x.billing, x.price * x.qty), 0), D = new Date(cur.t), day = `${D.getFullYear() - 1911} 年 ${D.getMonth() + 1} 月 ${D.getDate()} 日`, tm = `${pad(D.getHours())}:${pad(D.getMinutes())}`, hosp = esc(cfg.hosp || '○○醫院');
+  const head = part => `<div class="hd"><div><p class="ho">${hosp}</p><p class="dp">急診醫學部</p></div><div class="ti"><h1>醫療費用繳費單</h1><p>${part}</p></div><div class="no">${code39(cur.no)}<span class="n">${esc(cur.no)}</span></div></div>`;
+  const who = `<dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號碼</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>床位</dt><dd>${esc(cur.bed)}</dd></div><div><dt>就診日期</dt><dd>${day}</dd></div><div><dt>開單時間</dt><dd class="n">${tm}</dd></div><div><dt>繳費狀態</dt><dd>未繳費</dd></div></dl>`;
   $('bill').innerHTML = `<div class="bar2 np"><button data-b="back">返回</button><button class="go" data-b="print">列印</button>${old ? '' : '<button class="big" data-b="done">完成，換下一位</button>'}</div>
-<article class="paper"><h1>敷料計價單</h1><dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>床位</dt><dd>${esc(cur.bed)}</dd></div><div><dt>單號</dt><dd class="n">${esc(cur.no)}</dd></div><div><dt>時間</dt><dd class="n">${new Date(cur.t).toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })}</dd></div></dl>
-<table><thead><tr><th>品項</th><th>類別</th><th class="r">數量</th><th class="r">單價</th><th class="r">小計</th></tr></thead><tbody>${cur.rows.map(x => `<tr><td><b>${esc(x.name)}</b><small>${esc(x.size)}<br>批號 ${esc(x.lot)}<br>效期 ${esc(x.exp)}</small></td><td>${esc(x.billing)}</td><td class="r n">${x.qty}</td><td class="r n">${money(x.price)}</td><td class="r n">${money(x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
-<div class="tt">${Object.entries(by).map(([k, v]) => `<p><span>${esc(k)}</span><span class="n">NT$ ${money(v)}</span></p>`).join('')}<p class="all"><span>合計</span><b class="n">NT$ ${money(all)}</b></p></div>
-<div class="sg"><span>使用人員</span><span>核對人員</span></div><p class="ft">院內計價參考，非正式收據。價格為網路市價，實際收費以醫院公告為準。</p></article>`;
+<article class="paper"><section>${head('第一聯　病人收執')}${who}
+<table><thead><tr><th class="c">項次</th><th>品名及規格</th><th class="c">計價類別</th><th class="r">數量</th><th class="r">單價</th><th class="r">應繳金額</th></tr></thead><tbody>${cur.rows.map((x, i) => `<tr><td class="c n">${i + 1}</td><td>${esc(x.name)}<small>${esc(x.size)}${x.lot && x.lot !== '—' ? '　批號 ' + esc(x.lot) : ''}</small></td><td class="c">${esc(x.billing)}</td><td class="r n">${x.qty}</td><td class="r n">${x.billing === '自費' ? money(x.price) : '—'}</td><td class="r n">${amt(x.billing, x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
+<div class="due2"><p>新臺幣　${capital(all)}</p><p><span>本次應繳金額</span><b class="n">NT$ ${money(all)}</b></p></div>
+<div class="nt"><ol><li>請持本單至批價繳費櫃檯繳費。</li><li>本單為繳費通知，不是收據。繳費後請向櫃檯索取正式收據。</li><li>「健保申報」與「含處置費」的項目，不另向您收費。</li></ol><div class="sg"><span>開單人員</span><span>核對人員</span></div></div></section>
+<p class="cut"><span>請沿虛線撕開</span></p>
+<section class="stub">${head('第二聯　繳費櫃檯存查')}<div class="s2"><dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號碼</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>就診日期</dt><dd>${day}</dd></div><div><dt>品項數</dt><dd>${cur.rows.length} 項</dd></div><div class="am"><dt>應繳金額</dt><dd class="n">NT$ ${money(all)}</dd></div></dl><div class="st2">收費章</div></div></section>
+<p class="ft">示範版本：病人資料為虛構，單價為網路市價，不是醫院收費標準。</p></article>`;
   view('bill');
 }
 $('bill').addEventListener('click', e => { const a = e.target.closest('[data-b]')?.dataset.b; if (!a) return;
@@ -650,7 +673,7 @@ function stock() {
   $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
 }
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空所有帳單和紀錄</button></div>`;
+  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>醫院名稱（印在繳費單上）<input id="fh" autocomplete="organization" placeholder="○○醫院" value="${esc(cfg.hosp || '')}"></label><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空所有帳單和紀錄</button></div>`;
   shareQR();
 }
 // 金鑰放在網址 # 後面，只留在瀏覽器，不會傳到網站伺服器
@@ -666,7 +689,7 @@ function takeKey() {
   cfg.key = m[1]; save('cfg', cfg); history.replaceState(null, '', location.pathname); toast('影像辨識已自動設定好'); loadModel().catch(() => {});
 }
 $('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); setv(); toast('已儲存'); });
-function readCfg() { cfg = { model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
+function readCfg() { cfg = { hosp: $('fh').value.trim(), model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
 $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return; const b = e.target, o = $('fr'), say = (s, bad) => { o.hidden = false; o.className = 'alert' + (bad ? ' bad' : ''); o.textContent = s; };
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
   b.disabled = true; say('下載模型中，約需半分鐘。');
@@ -675,6 +698,7 @@ $('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const ol
 
 let tm; function toast(m, undo) { const t = $('toast'); t.innerHTML = `<span>${esc(m)}</span>${undo ? '<button>復原</button>' : ''}`; if (undo) t.querySelector('button').onclick = () => { undo(); t.hidden = true; }; t.hidden = false; clearTimeout(tm); tm = setTimeout(() => t.hidden = true, undo ? 6000 : 3000); }
 function view(v) {
+  $('toast').hidden = true;
   if (v !== 'scan' && stream) { camWas = true; stopCam(); } document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== v);
   document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === (v === 'bill' ? 'list' : v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   ({ list, stock, set: setv, bill() {} }[v] || (() => { size(); draw(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
