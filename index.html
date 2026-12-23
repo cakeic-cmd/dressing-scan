@@ -149,6 +149,20 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 .item .x{grid-column:3;grid-row:1}.item .qty{grid-column:2;justify-self:start}.item .amt{grid-column:2/4;grid-row:2;justify-self:end}
 .stock .bar{grid-column:2/4}
 #toast{bottom:calc(74px + env(safe-area-inset-bottom));width:max-content}}
+#sheet{position:fixed;inset:0;z-index:15;background:#0a0d10a6;display:grid;place-items:center;padding:16px}
+#sheet .card{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:12px;padding:20px;display:grid;gap:9px;box-shadow:0 18px 50px #0007}
+#sheet .st{font-size:19px;font-weight:700;padding-right:44px;outline:0}#sheet .st.ok{color:#1f6b3c}#sheet .st.bad{color:var(--red)}
+#sheet h2{font-size:21px;line-height:1.35}#sheet .sm{font-size:13.5px}#sheet .shut{position:absolute;right:8px;top:10px;border:0;width:44px;padding:0;font-size:20px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.tot b{font-size:27px;font-weight:600;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{min-height:50px}.big{min-height:54px;font-size:17px;font-weight:700}.lk{border:0;color:var(--mute)}
+.old{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:8px 0}.old>span:first-child{flex:1}.old small{display:block;color:var(--mute);font-size:13px}.old button{flex:none}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.bar2 .go{flex:1;max-width:260px}
+.paper{border:1px solid var(--line);border-radius:6px;padding:clamp(16px,4vw,34px);max-width:760px!important}.paper h1{font-size:25px;font-weight:700;text-align:center;margin-bottom:14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin:0 0 14px}.who div{display:flex;gap:10px}.who dt{color:var(--mute);flex:none}.who dd{margin:0;white-space:nowrap}@media(max-width:480px){.who{grid-template-columns:1fr}}
+.paper table{width:100%;border-collapse:collapse;font-size:14.5px}.paper th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 4px;white-space:nowrap}.paper td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top}.paper td small{display:block;color:var(--mute);font-size:13px}.paper .r{text-align:right}.paper tr{break-inside:avoid}
+.tt{margin:12px 0 0 auto;width:min(270px,100%)}.tt p{display:flex;justify-content:space-between;padding:3px 0}.tt .all{border-top:2px solid var(--ink);margin-top:5px;padding-top:7px;align-items:baseline}.tt .all b{font-size:25px}
+.sg{display:flex;gap:26px;margin-top:44px}.sg span{flex:1;border-top:1px solid var(--ink);padding-top:5px;font-size:13.5px}.ft{margin-top:18px;font-size:13px;color:var(--mute)}
+@media print{@page{margin:14mm}html,body,#app{display:block;height:auto;background:#fff;padding:0}nav,.np,#toast,#sheet,#vid,.view:not(#bill){display:none!important}.page{height:auto;min-height:0;overflow:visible;padding:0}.paper{border:0;padding:0;max-width:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -157,7 +171,7 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 <nav aria-label="主選單">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#e9eef1"/><rect x="5" y="12" width="24" height="10" rx="5" transform="rotate(-38 17 17)" fill="#2c5364"/><rect x="13" y="13" width="8" height="8" transform="rotate(-38 17 17)" fill="#9cc6e6"/></svg><span>敷料<br>即時掃描</span></div>
 <button data-v="scan"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg><span>掃描</span></button>
-<button data-v="list"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>清單</span><b class="n" id="cnt"></b></button>
+<button data-v="list"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>帳單</span><b class="n" id="cnt"></b></button>
 <button data-v="stock"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>庫存</span></button>
 <div class="sp"></div>
 <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>設定</span></button>
@@ -179,8 +193,10 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 <div id="menu" hidden></div>
 </div>
 <aside id="panel"></aside>
+<div id="sheet" hidden></div>
 </main>
 <main id="list" class="view page" hidden></main>
+<main id="bill" class="view page" hidden></main>
 <main id="stock" class="view page" hidden></main>
 <main id="set" class="view page" hidden></main>
 </div>
@@ -194,23 +210,23 @@ const SEED = {
   products: [
     {
       id: "hd-wd21", name: "赫麗敷 水膠傷口敷料", brand: "赫麗敷 HERADERM", type: "水凝膠",
-      size: "5×6 cm（吸收層 3×4 cm）", pack: 5, price: 50, billing: "自費", loc: "A 櫃 第 1 層", safety: 10,
+      size: "5×6 cm（吸收層 3×4 cm）", pack: 5, price: 48, billing: "自費", loc: "A 櫃 第 1 層", safety: 10,
       img: "img/hd-wd21.jpg", gtinBox: "04716076973341", gtinPiece: "04716076973389",
       use: "割傷、擦傷、燒燙傷；一般非感染的急、慢性傷口", caution: "不含抑菌成分，不可用於第三級燒燙傷",
-      ref: "藥局 NT$200～260／盒（5 片）", origin: "台灣",
+      ref: "官網 NT$240／盒（5 片），藥局約 175～200", origin: "台灣",
       batches: [{ lot: "22121602", exp: "2028-01-15", qty: 17 }]
     },
     {
       id: "hd-ac01", name: "赫麗敷 安緹淨 抗菌傷口敷料", brand: "赫麗敷 HERADERM", type: "抗菌水膠",
-      size: "6×6 cm（水膠 3.5×3.5 cm）", pack: 5, price: 70, billing: "自費", loc: "A 櫃 第 2 層", safety: 5,
+      size: "6×6 cm（水膠 3.5×3.5 cm）", pack: 5, price: 254, billing: "自費", loc: "A 櫃 第 2 層", safety: 5,
       img: "img/hd-ac01.jpg", gtinBox: null, gtinPiece: "04716076973761",
       use: "含 PHMB 抗菌成分的水膠敷料", caution: "感染傷口仍需醫護評估",
-      ref: "價格待向藥局確認", origin: "台灣",
+      ref: "官網 NT$1,270／盒（5 片）；單片 300", origin: "台灣",
       batches: [{ lot: "22091601", exp: "2026-09-22", qty: 1 }, { lot: "23050201", exp: "2027-05-01", qty: 3 }]
     },
     {
       id: "cvs-emulsion", name: "CVS 不沾黏油紗", brand: "CVS Health", type: "接觸層",
-      size: "7.6×7.6 cm", pack: 12, price: 35, billing: "一般", loc: "B 櫃 第 1 層", safety: 12,
+      size: "7.6×7.6 cm", pack: 12, price: 34, billing: "一般", loc: "B 櫃 第 1 層", safety: 12,
       img: "img/cvs-emulsion.jpg", gtinBox: "00050428453599", gtinPiece: null,
       use: "輕微燒燙傷、割傷、擦傷，不黏傷口", caution: "只有接觸層，外層要加吸收墊並固定",
       ref: "CVS US$12.39／盒（12 片）", origin: "美國",
@@ -218,15 +234,15 @@ const SEED = {
     },
     {
       id: "cvs-film", name: "CVS 防水透明敷料", brand: "CVS Health", type: "透明薄膜",
-      size: "5.9×6.9 cm／4.4×4.4 cm", pack: 10, price: 40, billing: "一般", loc: "B 櫃 第 2 層", safety: 10,
+      size: "5.9×6.9 cm／4.4×4.4 cm", pack: 10, price: 42, billing: "一般", loc: "B 櫃 第 2 層", safety: 10,
       img: "img/cvs-film.jpg", gtinBox: null, gtinPiece: null,
       use: "保護小傷口、水泡、手術切口，透明可直接看", caution: "中～大量滲液的傷口不適合",
-      ref: "CVS US$12.49／盒（10 片）", origin: "美國",
+      ref: "CVS US$12.69／盒（10 片）", origin: "美國",
       batches: [{ lot: "3385", exp: "2027-02-10", qty: 8 }]
     },
     {
       id: "cvs-hc10", name: "CVS 人工皮（方形）", brand: "CVS Health", type: "人工皮",
-      size: "10×10 cm", pack: 3, price: 160, billing: "自費", loc: "C 櫃 第 1 層", safety: 3,
+      size: "10×10 cm", pack: 3, price: 175, billing: "自費", loc: "C 櫃 第 1 層", safety: 3,
       img: "img/cvs-hc10.jpg", gtinBox: null, gtinPiece: null,
       use: "輕微割傷、擦傷，少量滲液，最多貼 7 天", caution: "有感染的傷口不要用人工皮",
       ref: "CVS US$15.79／盒（3 片）", origin: "美國",
@@ -234,7 +250,7 @@ const SEED = {
     },
     {
       id: "cvs-hc78", name: "CVS 人工皮（長方形）", brand: "CVS Health", type: "人工皮",
-      size: "7.8×5.9 cm", pack: 4, price: 85, billing: "自費", loc: "C 櫃 第 1 層", safety: 4,
+      size: "7.8×5.9 cm", pack: 4, price: 91, billing: "自費", loc: "C 櫃 第 1 層", safety: 4,
       img: "img/cvs-hc78.jpg", gtinBox: null, gtinPiece: null,
       use: "輕微割傷、擦傷，少量滲液，最多貼 7 天", caution: "有感染的傷口不要用人工皮",
       ref: "CVS US$10.99／盒（4 片）", origin: "美國",
@@ -290,10 +306,10 @@ const SEED = {
     },
     {
       id: "nuva", name: "Nuvadermis 矽膠疤痕貼片", brand: "Nuvadermis", type: "疤痕護理",
-      size: "14.5×4 cm", pack: 4, price: 120, billing: "自費", loc: "E 櫃", safety: 2,
+      size: "14.5×4 cm", pack: 4, price: 124, billing: "自費", loc: "E 櫃", safety: 2,
       img: "img/nuva.jpg", gtinBox: null, gtinPiece: null,
       use: "傷口癒合後的疤痕，每天貼 12 小時以上", caution: "未癒合的傷口不可以用",
-      ref: "Target US$14.99～17.99／盒（4 片）", origin: "美國",
+      ref: "Target US$14.99／盒（4 片）", origin: "美國",
       batches: [{ lot: "—", exp: "2026-10-25", qty: 2 }]
     },
     {
@@ -339,17 +355,18 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.g
 const money = n => Number(n).toLocaleString('zh-TW');
 const COL = { 一般: '#9cc6e6', 健保特材: '#3f8f5b', 自費: '#2f78b7' };
 let recs = load('recs', null), pt = load('pt', SEED.patients[0].mrn), cfg = load('cfg', { model: '-ucoql/dressing-rhm0g-1-rfdetr-small-t1', key: '' });
-if (!recs) { recs = [['cvs-emulsion', 2], ['alg-sn', 1], ['hd-wd21', 1]].map(([pid, qty], i) => ({ id: 's' + i, mrn: pt, pid, qty, ...pick(byId(pid)), t: Date.now() - (i + 1) * 6e5 })); save('recs', recs); }
+recs = (recs || []).filter(r => !/^s\d$/.test(r.id)); // 舊版內建的範例紀錄不算進帳單
+let bills = load('bills', []);
 
 // 先到期先用；過期的批號不算可用
 function pick(p) { const b = p.batches.filter(b => b.exp >= today() && left(p, b) > 0).sort((a, b) => a.exp.localeCompare(b.exp))[0]; return b && { lot: b.lot, exp: b.exp }; }
 function left(p, b) { return b.qty - (recs || []).filter(r => r.pid === p.id && r.lot === b.lot && r.exp === b.exp).reduce((n, r) => n + r.qty, 0); }
 const avail = p => p.batches.filter(b => b.exp >= today()).reduce((n, b) => n + left(p, b), 0);
-const mine = () => recs.filter(r => r.mrn === pt);
+const mine = () => recs.filter(r => r.mrn === pt && !r.bill); // 還沒結帳的
 
 // ---------- 影像來源 ----------
 const cv = $('cv'), g = cv.getContext('2d'), vid = $('vid');
-let shotI = 0, scene = null, stream = null, frozen = false, prog = 0, hit = null, hist = [], M = { b: 0, s: 0, t: 0 }, prev = null, busy = false, noteMsg = '', maybe = [], demo = false;
+let shotI = 0, scene = null, stream = null, frozen = false, prog = 0, hit = null, hist = [], M = { b: 0, s: 0, t: 0 }, prev = null, busy = false, noteMsg = '', demo = false;
 const tiny = document.createElement('canvas'); tiny.width = 160; tiny.height = 120; const tg = tiny.getContext('2d', { willReadFrequently: true });
 const imgs = {};
 SHOTS.forEach(s => { const i = new Image(); i.onload = () => { imgs[s.id] = feather(i); }; i.src = s.src; });
@@ -400,7 +417,7 @@ function setProg() { $('pN').textContent = prog; $('pb').firstElementChild.style
 function tip(ok) {
   let s;
   if (busy) s = ['第 2 步', '辨識中', stream && cfg.key && !engReady ? '影像辨識準備中，約需半分鐘。' : '請稍候。'];
-  else if (hit) s = hit.done ? ['完成', '已加入清單', '按「掃描下一個」繼續。'] : ['第 3 步', '確認品項', '核對名稱、尺寸與效期，再加入清單。'];
+  else if (hit) s = hit.done ? ['完成', '已加入帳單', '按「繼續掃描」掃下一個。'] : ['第 3 步', '確認品項', '核對名稱、尺寸與效期，再加入帳單。'];
   else if (frozen) s = ['已暫停', '畫面定格中', '按「繼續」恢復即時影像。'];
   else if (noteMsg) s = ['需要你選擇', '沒有認出品項', '從操作選單選擇品項，或再拍一次。'];
   else if (ok && !ok.b) s = M.b < 25 ? ['第 1 步', '光線太暗', '移到較亮的地方。'] : ['第 1 步', '光線太亮', '避開反光。'];
@@ -464,7 +481,8 @@ async function detect(c) {
   return Object.entries(best).map(([id, conf]) => ({ id, conf })).sort((a, b) => b.conf - a.conf);
 }
 function matchCode(L) { for (const raw of L) { const q = gs1(raw), p = q.gtin && P.find(p => p.gtinBox === q.gtin || p.gtinPiece === q.gtin); if (p) return { id: p.id, lot: q.lot, exp: q.exp, how: '條碼' }; } return null; }
-const sure = L => L[0] && L[0].conf >= .85 && !(L[1] && L[0].conf - L[1].conf < .15);
+// 實測：學過的敷料多在 .88 以上，沒學過的包裝誤認都在 .85 以下
+const sure = L => L[0] && L[0].conf >= .87 && !(L[1] && L[0].conf - L[1].conf < .15);
 // 即時辨識：相機開著就一直讀，認出來立刻顯示。條碼和影像辨識同時進行
 const aiming = () => stream && vid.videoWidth && !hit && !busy && !frozen && !noteMsg && $('menu').hidden && !$('scan').hidden && !document.hidden;
 function shot(max) { const m = Math.min(1, max / Math.max(vid.videoWidth, vid.videoHeight)), c = document.createElement('canvas'); c.width = vid.videoWidth * m; c.height = vid.videoHeight * m; c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height); return c; }
@@ -480,7 +498,7 @@ async function liveModel() {
   if (aiming() && engReady) try {
     const L = await detect(shot(640)), top = L[0], id = sure(L) ? top.id : '';
     if (tok === scanNo && aiming()) {
-      if (id && (id !== 'cvs-film' || id === last)) liveHit({ id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 一張就認定
+      if (id && (id === last || top.conf >= .9 && id !== 'cvs-film')) liveHit({ id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 很有把握時一張就認定，否則要連續兩張一致
       else if (!id) miss++;
       last = id;
     }
@@ -488,7 +506,7 @@ async function liveModel() {
   setTimeout(liveModel, 30);
 }
 async function capture() {
-  if (busy) return; busy = true; prog = 100; noteMsg = ''; maybe = []; const live = !!stream, tok = scanNo;
+  if (busy) return; busy = true; prog = 100; noteMsg = ''; const live = !!stream, tok = scanNo;
   if (live) { draw(); frozen = true; } tip(); mode(); let r = null, why = '';
   if (!live) { grab(); const s = SHOTS[shotI]; r = { id: s.id, lot: byId(s.id).batches[0].lot, exp: byId(s.id).batches[0].exp, how: '範例標註' }; }
   else {
@@ -498,16 +516,26 @@ async function capture() {
       const L = await detect(full), top = L[0];
       // 夠有把握、而且沒有另一個很接近的品項，才自動帶入；否則列出候選給人選
       if (sure(L)) r = { id: top.id, how: `影像辨識 ${Math.round(top.conf * 100)}%` };
-      else maybe = L.filter(z => z.conf >= .2).slice(0, 3);
     } catch (e) { why = e.message + ' '; }
   }
   busy = false; if (tok !== scanNo) return;
-  if (r) setHit(r); else { noteMsg = maybe.length ? '影像辨識不夠確定，請從候選中確認品項。' : why + '沒有讀到可對應的條碼' + (cfg.model && cfg.key ? '或品項。' : '，也還沒設定影像辨識。') + '請手動選擇。'; openMenu(true); tip(); panel(); }
+  if (r) setHit(r); else { noteMsg = why + (cfg.model && cfg.key ? '認不出來，為了避免記錯帳，不幫你猜。' : '沒有讀到條碼，也還沒設定影像辨識。') + '有包裝請對準條碼再掃一次，或手動選擇。'; openMenu(true); tip(); panel(); }
 }
 let scanNo = 0;
-function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.exp || r.how === '手動選擇' }; if (!hit.exp) Object.assign(hit, pick(p) || { lot: p.batches[0].lot, exp: p.batches[0].exp }); prog = 100; noteMsg = ''; tip(); panel(); draw(); jump('panel'); }
+function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.exp || r.how === '手動選擇' }; if (!hit.exp) Object.assign(hit, pick(p) || { lot: p.batches[0].lot, exp: p.batches[0].exp }); prog = 100; noteMsg = ''; sheetOff = false; tip(); panel(); draw(); $('shT').focus({ preventScroll: true }); }
+let sheetOff = false;
+function sheet() {
+  const el = $('sheet'); el.hidden = !hit || sheetOff; if (el.hidden) return;
+  const p = hit.p, bad = hit.exp < today(), alt = pick(p), L = mine(), sum = L.reduce((n, r) => n + byId(r.pid).price * r.qty, 0), who = SEED.patients.find(x => x.mrn === pt);
+  el.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="shT">` + (hit.done
+    ? `<p class="st ok" id="shT" tabindex="-1">✓ 已加入帳單</p><h2>${esc(p.name)} × ${hit.qty}</h2><p class="tot"><span>${esc(who.name)}・共 ${L.length} 項</span><b class="n">NT$ ${money(sum)}</b></p><button class="go" data-a="next">繼續掃描</button><button class="big" data-a="bill">列印帳單</button><button class="lk" data-a="undo">取消這一筆</button>`
+    : `<p class="st${bad || hit.block ? ' bad' : ' ok'}" id="shT" tabindex="-1">${bad ? '這一批已過期，不可使用' : hit.block ? '這一批庫存不足' : hit.how === '手動選擇' ? '✓ 已選擇品項' : '✓ 掃描完成'}</p><button class="shut" data-a="shut" aria-label="關閉，看詳細資料">×</button><h2>${esc(p.name)}</h2><p class="mute">${esc(p.size)}</p>
+<p class="mute">批號 <span class="n">${esc(hit.lot)}</span>・效期 <span class="n">${esc(hit.exp)}</span></p>${hit.guess && !bad ? '<p class="alert warnb"><b>批號和效期來自庫存資料，請看包裝上的日期。</b></p>' : ''}<p class="mute sm">${esc(p.billing)}・${esc(hit.how)}</p>
+<div class="tot"><div class="qty"><button data-a="q-" aria-label="減少"${hit.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${hit.qty}</span><button data-a="q+" aria-label="增加">＋</button></div><b class="n">${p.price ? 'NT$ ' + money(p.price * hit.qty) : '含處置費'}</b></div>
+${bad && alt ? `<button class="go" data-a="alt">改用批號 ${esc(alt.lot)}（${esc(alt.exp)}）</button>` : `<button class="go" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}<div class="two"><button data-a="wrong">不是這個</button><button data-a="re">重新掃描</button></div>`) + '</div>';
+}
 const jump = id => { if (innerWidth <= 760 && !$('scan').hidden) $(id).scrollIntoView({ block: 'start' }); }; // 手機：結果與過期警告直接捲到眼前
-function reset(next) { scanNo++; miss = 0; last = ''; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; maybe = []; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
+function reset(next) { scanNo++; miss = 0; last = ''; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
 
 // 三種狀態：還沒開始（顯示開始畫面）、範例、相機
 function mode() {
@@ -523,14 +551,14 @@ function panel() {
   if (hit) {
     const p = hit.p, bad = hit.exp < today(), alt = pick(p), n = avail(p), qual = Math.round((Math.min(100, M.s * 1.6) + M.t) / 2);
     const known = p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp), room = known ? left(p, known) : n; hit.block = bad || room < hit.qty;
-    h = hit.done ? `<p class="alert ok">已加入清單，庫存已扣除。</p>` : bad ? `<div class="alert bad"><b>這一批已過期，不可使用。</b>${alt ? `<button data-a="alt">改用批號 <span class="n">${esc(alt.lot)}</span></button>` : '<br>沒有其他可用批號。'}</div>` : room < 1 ? '<p class="alert bad"><b>這一批庫存不足。</b></p>' : `<p class="alert${hit.guess ? ' warnb' : ''}">${hit.guess ? '<b>效期與批號來自庫存資料，請看包裝上的日期。</b><br>' : '請核對包裝。'}資料來源：${esc(hit.how)}</p>`;
+    h = hit.done ? `<p class="alert ok">已加入帳單，庫存已扣除。</p>` : bad ? `<div class="alert bad"><b>這一批已過期，不可使用。</b>${alt ? `<button data-a="alt">改用批號 <span class="n">${esc(alt.lot)}</span></button>` : '<br>沒有其他可用批號。'}</div>` : room < 1 ? '<p class="alert bad"><b>這一批庫存不足。</b></p>' : `<p class="alert${hit.guess ? ' warnb' : ''}">${hit.guess ? '<b>效期與批號來自庫存資料，請看包裝上的日期。</b><br>' : '請核對包裝。'}資料來源：${esc(hit.how)}</p>`;
     h += shot + `<div><h2>${esc(p.name)}</h2><p class="mute">${esc(p.brand)}</p></div>
 <dl class="kv"><div><dt>類型</dt><dd>${esc(p.type)}</dd></div><div><dt>尺寸</dt><dd>${esc(p.size)}</dd></div><div><dt>批號</dt><dd class="n">${esc(hit.lot)}</dd></div><div><dt>效期</dt><dd class="n">${bad ? '<span class="mark">已過期</span> ' : ''}${esc(hit.exp)}</dd></div><div><dt>位置</dt><dd>${esc(p.loc)}</dd></div><div><dt>計價</dt><dd>${esc(p.billing)}　<span class="n">${p.price ? 'NT$ ' + money(p.price) : '含處置費'}</span></dd></div></dl>
 <div><h3>總覽</h3>${bar('影像品質', qual + '%', qual)}${bar('可用庫存', `${n} 片，安全量 ${p.safety}`, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>
 <div><h3>用途與注意</h3><p style="font-size:14px;margin-top:6px">${esc(p.use)}${p.caution ? `<br><b>${esc(p.caution)}</b>` : ''}</p></div>`;
   } else h = `<p class="alert${noteMsg ? ' bad' : ''}">${noteMsg ? esc(noteMsg) : '只辨識敷料，不判斷傷口。'}</p>${shot}<div><h2>即時量測</h2><p class="mute">對準包裝，完成後會自動顯示品項、效期與庫存。</p></div><div><h3>影像來源</h3><p style="font-size:14px;margin:6px 0 10px">${stream ? '目前使用這台裝置的相機。' : demo ? '目前播放 7 張樣品實拍照片，不是真的在掃描。' : '尚未開始。'}</p><button style="width:100%" data-a="cam">${stream ? '改用範例影像' : '開啟相機'}</button></div>`;
-  if (hit || stream || demo) h += `<div class="acts">${hit ? `<button data-a="re">重新掃描</button><button data-a="next">掃描下一個</button>${hit.done ? '<button class="dark w" data-a="golist">查看清單</button>' : `<button class="dark w" data-a="add"${hit.block ? ' disabled' : ''}>加入清單</button>`}` : `<button data-a="freeze">${frozen ? '繼續' : '定格'}</button><button data-a="${noteMsg ? 're' : 'snap'}">${noteMsg ? '再拍一次' : '立即擷取'}</button><button class="dark w" data-a="next">${stream ? '重新掃描' : '換下一個樣品'}</button>`}</div>`;
-  el.innerHTML = h; if (hit ? !hit.noimg : noteMsg) $('sc').getContext('2d').drawImage(snapC, 0, 0); el.scrollTop = 0; cost();
+  if (hit || stream || demo) h += `<div class="acts">${hit ? `<button data-a="re">重新掃描</button><button data-a="next">掃描下一個</button>${hit.done ? '<button class="dark w" data-a="bill">列印帳單</button>' : `<button class="dark w" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}` : `<button data-a="freeze">${frozen ? '繼續' : '定格'}</button><button data-a="${noteMsg ? 're' : 'snap'}">${noteMsg ? '再拍一次' : '立即擷取'}</button><button class="dark w" data-a="next">${stream ? '重新掃描' : '換下一個樣品'}</button>`}</div>`;
+  el.innerHTML = h; if (hit ? !hit.noimg : noteMsg) $('sc').getContext('2d').drawImage(snapC, 0, 0); el.scrollTop = 0; cost(); sheet();
 }
 const bar = (l, v, w, c = '') => `<div class="bar ${c}"><div><span>${l}</span><span class="n">${v}</span></div><p><i style="width:${Math.max(0, Math.min(100, w))}%"></i></p></div>`;
 function cost() {
@@ -548,7 +576,13 @@ $('scan').addEventListener('click', e => { const a = e.target.closest('[data-a]'
   if (a === 'next') reset(true);
   if (a === 'golist') view('list');
   if (a === 'alt') { Object.assign(hit, pick(hit.p), { how: '庫存批號', guess: true }); panel(); }
-  if (a === 'add' && !hit.done && !hit.block) { const r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); hit.done = r.id; tip(); panel(); toast('已加入清單', () => { recs = recs.filter(x => x.id !== r.id); save('recs', recs); if (hit && hit.done === r.id) hit.done = null; tip(); panel(); if (!$('list').hidden) list(); }); } });
+  if (a === 'shut') { sheetOff = true; sheet(); jump('panel'); }
+  if (a === 'wrong') { scanNo++; hit = null; noteMsg = '請選擇正確的品項，或再掃一次。'; tip(); panel(); openMenu(); jump('stage'); }
+  if (a === 'bill') bill();
+  if (a === 'q-' && hit.qty > 1) { hit.qty--; panel(); }
+  if (a === 'q+') { const k = hit.p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp); if ((k ? left(hit.p, k) : avail(hit.p)) <= hit.qty) return toast('這一批庫存不足'); hit.qty++; panel(); }
+  if (a === 'undo' && hit.done) { recs = recs.filter(x => x.id !== hit.done); save('recs', recs); hit.done = null; tip(); panel(); toast('已取消這一筆'); }
+  if (a === 'add' && !hit.done && !hit.block) { const r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); hit.done = r.id; sheetOff = false; tip(); panel(); $('shT').focus({ preventScroll: true }); } });
 
 // ---------- 相機 ----------
 async function startCam() {
@@ -568,18 +602,18 @@ function closeMenu() { $('menu').hidden = true; $('menuBtn').setAttribute('aria-
 function openMenu() { $('menu').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true'); menu(); }
 function menu() {
   const G = SEED.guide[sit], L = G ? P.filter(p => G.types.includes(p.type)) : P;
-  const opt = (p, c) => { const n = avail(p); return `<button class="opt" data-p="${p.id}"><span>${esc(p.name)}<small>${c ? `相似度 ${Math.round(c * 100)}%・` : ''}${esc(p.size)}・${esc(p.loc)}</small></span><span class="n" style="flex:none">${n ? n + ' 片' : '無可用'}</span></button>`; };
-  $('menu').innerHTML = `<header><h2>選擇敷料</h2><button data-m="x" aria-label="關閉">×</button></header>${maybe.length ? `<h3 style="margin-top:0">可能是（請核對實物）</h3>${maybe.map(z => opt(byId(z.id), z.conf)).join('')}` : ''}<h3${maybe.length ? '' : ' style="margin-top:0"'}>傷口情況（由醫護判斷）</h3><div class="chips">${SEED.guide.map((s, i) => `<button data-s="${i}" aria-pressed="${i === sit}">${esc(s.title)}</button>`).join('')}</div>${G && G.caution ? `<p class="warn">${esc(G.caution)}</p>` : ''}<h3>${G ? '可考慮的品項' : '全部品項'}</h3>${L.map(p => opt(p)).join('')}`;
+  const opt = p => { const n = avail(p); return `<button class="opt" data-p="${p.id}"><span>${esc(p.name)}<small>${esc(p.size)}・${esc(p.loc)}</small></span><span class="n" style="flex:none">${n ? n + ' 片' : '無可用'}</span></button>`; };
+  $('menu').innerHTML = `<header><h2>選擇敷料</h2><button data-m="x" aria-label="關閉">×</button></header><h3 style="margin-top:0">傷口情況（由醫護判斷）</h3><div class="chips">${SEED.guide.map((s, i) => `<button data-s="${i}" aria-pressed="${i === sit}">${esc(s.title)}</button>`).join('')}</div>${G && G.caution ? `<p class="warn">${esc(G.caution)}</p>` : ''}<h3>${G ? '可考慮的品項' : '全部品項'}</h3>${L.map(p => opt(p)).join('')}`;
 }
 $('menuBtn').onclick = () => $('menu').hidden ? openMenu() : closeMenu();
 $('menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return closeMenu(); if (b.dataset.s) { sit = sit === +b.dataset.s ? null : +b.dataset.s; const y = $('menu').scrollTop; menu(); $('menu').scrollTop = y; } if (b.dataset.p) { scanNo++; busy = false; const i = SHOTS.findIndex(s => s.id === b.dataset.p); if (!stream && i >= 0) { shotI = i; hit = null; frozen = false; } hit = null; if (!noteMsg) grab(); const p = byId(b.dataset.p), k = pick(p); closeMenu(); if (stream) frozen = true; setHit({ id: p.id, ...(k || {}), how: '手動選擇', noimg: !stream && i < 0 }); } });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { closeMenu(); $('menuBtn').focus(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) { sheetOff = true; sheet(); } else if (e.key === 'Escape' && !$('menu').hidden) { closeMenu(); $('menuBtn').focus(); } });
 
 // ---------- 清單／庫存／設定 ----------
 const thumb = p => { const s = SHOTS.find(s => s.id === p.id); return s ? `<img src="${s.src}" alt="">` : `<div class="ph">${esc(p.type.slice(0, 2))}</div>`; };
 function list() {
   const L = mine(), w = SEED.patients.find(p => p.mrn === pt), t = L.reduce((n, r) => n + byId(r.pid).price * r.qty, 0), self = L.reduce((n, r) => n + (byId(r.pid).billing === '自費' ? byId(r.pid).price * r.qty : 0), 0);
-  $('list').innerHTML = `<header><div><h1>${esc(w.name)}的敷料清單</h1><p class="mute">${esc(w.bed)}・病歷號 <span class="n">${esc(w.mrn)}</span></p></div><div class="r"><select id="pt2" aria-label="病人" style="width:auto">${ptOpts()}</select><button data-l="csv"${L.length ? '' : ' disabled'}>匯出 CSV</button></div></header>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="item">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.billing)}・批號 ${esc(r.lot)}・效期 <span class="n">${esc(r.exp)}</span></small></div><div class="qty"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><div class="amt">${money(p.price * r.qty)}</div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">×</button></div>`; }).join('') + `<div class="sum"><span>自費 <span class="n">NT$ ${money(self)}</span></span><span>合計　<strong>NT$ ${money(t)}</strong></span></div>` : '<p class="empty">還沒有使用紀錄。掃描敷料後會出現在這裡。</p>') + '<p class="mute" style="font-size:13.5px">病人、價格、計價類別與庫存皆為示範資料。</p>';
+  $('list').innerHTML = `<header><div><h1>${esc(w.name)}的帳單</h1><p class="mute">${esc(w.bed)}・病歷號 <span class="n">${esc(w.mrn)}</span></p></div><div class="r"><select id="pt2" aria-label="病人" style="width:auto">${ptOpts()}</select><button data-l="csv"${L.length ? '' : ' disabled'}>匯出 CSV</button><button class="dark" data-l="bill"${L.length ? '' : ' disabled'}>列印帳單</button></div></header>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="item">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.billing)}・批號 ${esc(r.lot)}・效期 <span class="n">${esc(r.exp)}</span></small></div><div class="qty"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><div class="amt">${money(p.price * r.qty)}</div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">×</button></div>`; }).join('') + `<div class="sum"><span>自費 <span class="n">NT$ ${money(self)}</span></span><span>合計　<strong>NT$ ${money(t)}</strong></span></div>` : '<p class="empty">還沒有項目。掃描敷料後會出現在這裡。</p>') + (bills.length ? `<h2 style="font-size:18px;margin:26px 0 8px">已完成的帳單</h2>` + bills.slice(-20).reverse().map(b => `<div class="old"><span><b>${esc(b.name)}</b><small class="n">${esc(b.no)}・${new Date(b.t).toLocaleString('zh-TW')}</small></span><span class="n">NT$ ${money(b.rows.reduce((n, x) => n + x.price * x.qty, 0))}</span><button data-l="old" data-id="${esc(b.no)}">再印一次</button></div>`).join('') : '') + '<p class="mute" style="font-size:13.5px;margin-top:14px">病人、計價類別與庫存是示範資料。價格是網路市價，不是醫院的收費標準。</p>';
 }
 const ptOpts = () => SEED.patients.map(p => `<option value="${p.mrn}"${p.mrn === pt ? ' selected' : ''}>${esc(p.name)}・${esc(p.bed)}</option>`).join('');
 function setPt(v) { pt = v; save('pt', pt); $('pt').innerHTML = ptOpts(); cost(); if (!$('list').hidden) list(); }
@@ -587,16 +621,36 @@ $('pt').onchange = e => setPt(e.target.value);
 $('list').addEventListener('change', e => { if (e.target.id === 'pt2') setPt(e.target.value); });
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const a = b.dataset.l, r = recs.find(x => x.id === b.dataset.id);
   if (a === 'csv') { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['時間', '病歷號', '品項', '批號', '效期', '計價類別', '數量', '單價', '小計'], ...mine().map(r => { const p = byId(r.pid); return [new Date(r.t).toLocaleString('zh-TW'), r.mrn, p.name, r.lot, r.exp, p.billing, r.qty, p.price, p.price * r.qty]; })]; const u = document.createElement('a'); u.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); u.download = `敷料清單_${today()}.csv`; u.click(); return; }
+  if (a === 'bill') return bill();
+  if (a === 'old') return bill(bills.find(x => x.no === b.dataset.id));
   if (a === '-' && r.qty > 1) r.qty--;
   if (a === '+') { const p = byId(r.pid), k = p.batches.find(x => x.lot === r.lot && x.exp === r.exp); if (k && left(p, k) < 1) return toast('這一批庫存不足'); r.qty++; }
   if (a === 'x') { const i = recs.indexOf(r); recs.splice(i, 1); toast('已移除', () => { recs.splice(i, 0, r); save('recs', recs); list(); panel(); }); if (hit && hit.done === r.id) hit.done = null; }
   save('recs', recs); list(); panel(); });
+// 帳單：先預覽，列印後按「完成」才結案；結案時把當下的品名和價格存下來，之後改價也不會變
+let cur = null;
+function bill(old) {
+  if (!old && !mine().length) return toast('這位病人還沒有項目');
+  const w = SEED.patients.find(p => p.mrn === pt), d = today().replace(/-/g, '');
+  cur = old || { no: 'D' + d + '-' + String(bills.filter(b => b.no.startsWith('D' + d)).length + 1).padStart(3, '0'), t: Date.now(), mrn: w.mrn, name: w.name, bed: w.bed, ids: mine().map(r => r.id), rows: mine().map(r => { const p = byId(r.pid); return { name: p.name, size: p.size, lot: r.lot, exp: r.exp, billing: p.billing, qty: r.qty, price: p.price }; }) };
+  const by = {}; cur.rows.forEach(x => by[x.billing] = (by[x.billing] || 0) + x.qty * x.price); const all = Object.values(by).reduce((a, b) => a + b, 0);
+  $('bill').innerHTML = `<div class="bar2 np"><button data-b="back">返回</button><button class="go" data-b="print">列印</button>${old ? '' : '<button class="big" data-b="done">完成，換下一位</button>'}</div>
+<article class="paper"><h1>敷料計價單</h1><dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>床位</dt><dd>${esc(cur.bed)}</dd></div><div><dt>單號</dt><dd class="n">${esc(cur.no)}</dd></div><div><dt>時間</dt><dd class="n">${new Date(cur.t).toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })}</dd></div></dl>
+<table><thead><tr><th>品項</th><th>類別</th><th class="r">數量</th><th class="r">單價</th><th class="r">小計</th></tr></thead><tbody>${cur.rows.map(x => `<tr><td><b>${esc(x.name)}</b><small>${esc(x.size)}<br>批號 ${esc(x.lot)}<br>效期 ${esc(x.exp)}</small></td><td>${esc(x.billing)}</td><td class="r n">${x.qty}</td><td class="r n">${money(x.price)}</td><td class="r n">${money(x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
+<div class="tt">${Object.entries(by).map(([k, v]) => `<p><span>${esc(k)}</span><span class="n">NT$ ${money(v)}</span></p>`).join('')}<p class="all"><span>合計</span><b class="n">NT$ ${money(all)}</b></p></div>
+<div class="sg"><span>使用人員</span><span>核對人員</span></div><p class="ft">院內計價參考，非正式收據。價格為網路市價，實際收費以醫院公告為準。</p></article>`;
+  view('bill');
+}
+$('bill').addEventListener('click', e => { const a = e.target.closest('[data-b]')?.dataset.b; if (!a) return;
+  if (a === 'back') view('list');
+  if (a === 'print') window.print();
+  if (a === 'done') { const b = cur, ids = new Set(b.ids); bills.push(b); recs.forEach(r => { if (ids.has(r.id)) r.bill = b.no; }); save('bills', bills); save('recs', recs); reset(); view('scan'); toast('帳單已完成，請選下一位病人', () => { bills = bills.filter(x => x !== b); recs.forEach(r => { if (r.bill === b.no) delete r.bill; }); save('bills', bills); save('recs', recs); if (!$('list').hidden) list(); panel(); }); } });
 function stock() {
   const o = p => avail(p) < p.safety ? 0 : 1, exp = P.reduce((n, p) => n + p.batches.filter(b => b.exp < today()).length, 0), low = P.filter(p => !o(p)).length;
   $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
 }
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空使用紀錄</button></div>`;
+  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空所有帳單和紀錄</button></div>`;
   shareQR();
 }
 // 金鑰放在網址 # 後面，只留在瀏覽器，不會傳到網站伺服器
@@ -617,13 +671,13 @@ $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
   b.disabled = true; say('下載模型中，約需半分鐘。');
   try { const im = new Image(); im.src = SHOTS[0].src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); const L = await detect(c); say(L.length ? `連線成功。用「${byId(SHOTS[0].id).name}」樣品照測試，辨識為：${byId(L[0].id).name}（${Math.round(L[0].conf * 100)}%）。` : '連線成功。測試用的是包裝照片，這個模型學的是拆開後的敷料，所以沒有認出品項是正常的。'); } catch (x) { say(x.message, 1); } b.disabled = false; });
-$('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const old = recs; recs = []; save('recs', recs); if (hit) hit.done = null; panel(); toast('已清空使用紀錄', () => { recs = old; save('recs', recs); panel(); }); } });
+$('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const old = recs, ob = bills; recs = []; bills = []; save('recs', recs); save('bills', bills); if (hit) hit.done = null; panel(); toast('已清空所有帳單和紀錄', () => { recs = old; bills = ob; save('recs', recs); save('bills', bills); panel(); }); } });
 
 let tm; function toast(m, undo) { const t = $('toast'); t.innerHTML = `<span>${esc(m)}</span>${undo ? '<button>復原</button>' : ''}`; if (undo) t.querySelector('button').onclick = () => { undo(); t.hidden = true; }; t.hidden = false; clearTimeout(tm); tm = setTimeout(() => t.hidden = true, undo ? 6000 : 3000); }
 function view(v) {
   if (v !== 'scan' && stream) { camWas = true; stopCam(); } document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== v);
-  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  ({ list, stock, set: setv }[v] || (() => { size(); draw(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
+  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === (v === 'bill' ? 'list' : v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  ({ list, stock, set: setv, bill() {} }[v] || (() => { size(); draw(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); });
 $('pt').innerHTML = ptOpts(); srcTag(); tip(); panel(); view('scan'); setInterval(measure, 200); loop(); takeKey(); liveCode(); liveModel(); if (cfg.key) loadModel().catch(() => {}); addEventListener('hashchange', takeKey);
