@@ -8,97 +8,80 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Red+Hat+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#16191c;--mute:#5d666d;--line:#e2e5e6;--soft:#f2f4f4;--side:#121416;--blue:#2f78b7;--steel:#2c5364;--green:#3f8f5b;--yellow:#ffe04a;--red:#b3261e;--num:"Red Hat Display","Noto Sans TC",sans-serif}
+:root{color-scheme:light;--ink:#212b32;--mute:#4c6272;--line:#d8dde0;--soft:#f0f4f5;--side:#005eb8;--deep:#003087;--blue:#005eb8;--steel:#005eb8;--green:#007f3b;--yellow:#ffeb3b;--red:#d5281b;--num:"Red Hat Display","Noto Sans TC",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--side);color:var(--ink);font:15px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 14px;font-weight:500}
 button:hover{background:var(--soft)}
 button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid #7db8ea;outline-offset:2px}
+:focus-visible{outline:3px solid #212b32;outline-offset:0;box-shadow:0 0 0 6px var(--yellow)}
 input,select{height:44px;border:1px solid #aeb6bb;border-radius:6px;background:#fff;padding:0 10px;width:100%;font-size:16px}
 .n{font-family:var(--num);font-variant-numeric:tabular-nums}
 .mute{color:var(--mute)}
 h1,h2,h3,p{margin:0}
-.dark{background:var(--steel);border-color:var(--steel);color:#fff}.dark:hover{background:#21414f}
+.dark{background:var(--steel);border-color:var(--steel);color:#fff}.dark:hover{background:#003d78}
 
 #app{display:grid;grid-template-columns:188px minmax(0,1fr);height:100dvh}
 nav{background:var(--side);color:#fff;padding:18px 10px;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px;font-weight:700;line-height:1.25}
 .brand svg{flex:none}
-nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#c5cbcf;text-align:left;padding:0 10px}
-nav button:hover{background:#1f2327;color:#fff}
-nav button[aria-current]{background:#2a2f34;color:#fff}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;text-align:left;padding:0 10px;min-height:52px;font-size:16px}
+nav button:hover{background:#003d78;color:#fff}
+nav button[aria-current]{background:#fff;color:#005eb8;font-weight:700}
+.me{border-top:1px solid #ffffff55;padding:12px 4px 0;display:grid;gap:4px;font-size:14px}.me span{padding:0 6px}.me button{min-height:44px;font-size:14px;border:1px solid #ffffff88;justify-content:center}.out nav{display:none}#app.out{display:block}
 nav .sp{flex:1}
 nav svg,.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav b{margin-left:auto;font-weight:500}
 
 /* 掃描 */
-#scan{display:grid;grid-template-columns:minmax(0,1fr) 312px;height:100dvh;background:#8d9194}
+#scan{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(236px,23vw,340px);background:#8d9194}
+#side{background:#fff;border-left:1px solid var(--line);overflow:auto;padding:0 16px 0;display:flex;flex-direction:column;gap:18px}
+#pat{display:flex;align-items:center;gap:9px;background:var(--deep);color:#fff;margin:0 -16px;padding:14px 16px}#pat button{color:var(--ink)}#pat .mute{color:#fff}#pat .mute{font-size:13.5px;white-space:nowrap}#pat svg{width:32px;height:32px;flex:none;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round}#pat div{flex:1}#pat b{display:block;font-size:20px;line-height:1.3}#pat button{flex:none;padding:0 10px;font-size:14px}
 #stage{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column}
 #cv,#shade{position:absolute;inset:0;width:100%;height:100%}
 #shade{pointer-events:none;background:linear-gradient(#0a0d10b8,#0a0d1000 24%,#0a0d1000 52%,#0a0d10a8)}
 #stage>*:not(#cv):not(#shade){position:relative}
-.top{display:flex;align-items:center;gap:10px;padding:14px 16px;flex-wrap:wrap}
-.top h1{font-size:21px;font-weight:500;margin-right:4px}
-.src{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff66;border-radius:5px;padding:3px 9px;font-size:13px;background:#0a0d1066}
-.src i{width:8px;height:8px;border-radius:50%;background:#8fe0a8}
-.src.sample i{background:var(--yellow)}
-.top .end{margin-left:auto;display:flex;gap:8px}
-.top button,.top select{color:var(--ink)}
-.top select{width:auto;max-width:190px}
-.mid{flex:1;min-height:150px}
-.glass{position:absolute!important;left:16px;bottom:10px;width:132px;background:#12161a85;border:1px solid #ffffff4d;border-radius:8px;padding:4px 12px}
-.glass div{padding:8px 0;border-bottom:1px solid #ffffff38}.glass div:last-child{border:0}
-.glass span{font-size:13px;display:block}
-.glass b{font:400 29px/1.1 var(--num)}.glass small{font-size:13px;margin-left:3px}
-.glass .bad b{color:var(--yellow)}
-.tip{position:absolute!important;left:16px;top:4px;width:218px;background:#fffffff2;color:var(--ink);border-radius:7px;padding:11px 14px;box-shadow:0 8px 24px #0004}
-.tip small{color:var(--mute);font-size:13px}.tip b{display:block;font-size:16px;line-height:1.35}.tip p{font-size:13.5px;line-height:1.5;color:#3f474d;margin-top:3px}
-.prog{padding:0 16px 10px}
-.prog div:first-child{display:flex;justify-content:space-between;align-items:end}
-.prog b{font:400 38px/1.1 var(--num)}.prog b small{font-size:17px;margin-left:2px}
-.track{height:7px;background:#ffffff47}.track i{display:block;height:100%;width:0;background:#fff;transition:width .2s linear}
-.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;padding:0 16px 14px}
-.cards section{background:#fff;color:var(--ink);border-radius:7px;padding:11px 14px;min-height:150px}
-.cards h2{font-size:14.5px;font-weight:700}
-.cost{display:flex;gap:14px;align-items:center;margin-top:6px}
-.cost svg{width:76px;height:76px;flex:none}.cost dt{white-space:nowrap}
-.cost dl{margin:0;flex:1;display:grid;gap:3px;font-size:13.5px}
-.cost dl div{display:flex;align-items:center;gap:7px}.cost dt{display:flex;align-items:center;gap:6px}.cost dt::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
-.cost dd{white-space:nowrap;margin:0 0 0 auto;font-family:var(--num);font-weight:600}
-#wave{display:block;width:100%;height:108px}
-
-#start{position:absolute;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:max-content;background:#fff;color:var(--ink);border-radius:10px;padding:22px 20px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 14px 40px #0006}
-#start h2{font-size:21px;font-weight:700}#start p{font-size:15px;line-height:1.55;color:#3f474d}
-#start #camErr{background:#fbe6e4;color:#7d1710;border-radius:6px;padding:9px 12px;text-align:left}
-.go{background:var(--steel);border-color:var(--steel);color:#fff;font-weight:700;min-height:56px;font-size:18px}.go:hover{background:#21414f}
-.idle .tip,.idle .glass,.idle .prog,.idle #cambar{display:none!important}#scan:not(.idle) #start{display:none}
-#cambar{display:flex;gap:8px;padding:0 16px 12px}#cambar button{flex:1;color:var(--ink)}#cambar .go{flex:2;min-height:52px;font-size:17px;color:#fff}
-
-/* 量測面板 */
-aside{background:#fff;overflow:auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:12px;padding:16px}.top p{font-size:21px;font-weight:500}
+.src{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff66;border-radius:5px;padding:3px 9px;font-size:13px;background:#0a0d1066}.src i{width:8px;height:8px;border-radius:50%;background:var(--yellow)}.src.on i{background:#8fe0a8}
+.mid{flex:1;min-height:210px;display:grid;place-items:center;padding:0 16px 12px;overflow:auto}
+#tT{position:absolute;left:16px;top:4px;max-width:calc(100% - 32px);background:#fffffff2;color:var(--ink);border-radius:7px;padding:10px 14px;font-size:16px;font-weight:700;box-shadow:0 8px 24px #0004}
+#pics{background:#fff;color:var(--ink);padding:12px 16px 10px;flex:none;display:flex;flex-direction:column}
+#pics .no{width:100%;aspect-ratio:4/3;border:1.5px dashed #c3cacd;border-radius:6px}
+#start{width:min(340px,100%);background:#fff;color:var(--ink);border-radius:10px;padding:22px 20px 14px;display:grid;gap:12px;text-align:center;box-shadow:0 14px 40px #0006}
+#start h1{font-size:23px;font-weight:700;line-height:1.3}
+#camErr{background:#fbe6e4;color:#7d1710;border-radius:6px;padding:9px 12px;text-align:left}
+.lks{display:flex;justify-content:center;gap:4px}.lks button,.lk{border:0;color:var(--mute);background:none}
+#scan:not(.idle) #start,.got #start,.idle #tT,.idle #cambar,.idle #ln,.got #cambar,.got #ln{display:none}
+#cambar{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}#cambar button{flex:1;color:var(--ink)}#cambar .go{color:#fff}#cambar .go{flex:2;min-height:52px;font-size:17px}
+#pics h2,#order h2{font-size:15px;font-weight:700;margin-bottom:6px}
+#pics ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;overflow-x:auto}#pics li{flex:0 0 calc((100% - 40px)/5)}
+#pics button{display:block;padding:0;border:0;width:100%;aspect-ratio:4/3;min-height:0;overflow:hidden;background:var(--soft)}#pics img{width:100%;height:100%;object-fit:cover;display:block}
+#pics li span{display:block;font-size:13px;line-height:1.35;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr2{display:flex;justify-content:space-between;color:#005eb8}#order{flex:1;display:flex;flex-direction:column}#order .pay{margin-top:auto}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;border-top:1px solid var(--line);padding:12px 0;align-items:center}
+.line b{font-weight:500;font-size:16px;line-height:1.35;display:block}.line small{color:var(--mute);font-size:13.5px}.line .amt{font:600 18px var(--num);text-align:right}
+.line .x{border:0;color:var(--mute);justify-self:end;padding:0 4px}
+.pay{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:12px 0 14px;display:grid;gap:10px}
+.pay p{display:flex;justify-content:space-between;align-items:baseline}.pay p b{font:600 32px/1.1 var(--num)}
+#ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;flex:1;min-height:0}.ap{position:relative;min-height:150px;border-radius:6px;overflow:hidden;outline:3px solid var(--green);background:var(--soft)}.ap img,.ap .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ai{display:flex;flex-direction:column;gap:5px}#pics .ai h2{font-size:18px;line-height:1.3;margin:0;outline:0}.ai p{font-size:13.5px;line-height:1.4}.wb{color:var(--red);font-weight:700}.wn{color:#7a4a00}#pics .ai button{width:auto;height:auto;aspect-ratio:auto}
+#pics .qty button{width:44px;min-height:40px;display:grid;place-items:center}.ai .tot{padding:0;margin-top:auto}.ai .tot b{font-size:23px}
+#pics .ab{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}#pics .ab button{min-height:46px;border:1px solid var(--line);background:#fff}#pics .ab .go{background:var(--green);border-color:var(--green);font-size:17px}#pics .ab .go:hover{background:#00662f}
+#sheet .pic{width:100%;border-radius:8px;display:block;aspect-ratio:4/3;object-fit:cover}
+.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;min-height:54px;font-size:18px;box-shadow:0 4px 0 #004e25}.go:hover{background:#00662f}.go:active{transform:translateY(2px);box-shadow:0 2px 0 #004e25}.go:disabled{box-shadow:none}
 .alert{border-radius:6px;background:var(--soft);padding:9px 12px;font-size:14px;line-height:1.45}
 .alert.bad{background:#fbe6e4;color:#7d1710}.alert.ok{background:#e5f2e9;color:#1f5a34}
 .alert.warnb{background:#fff3b8}.alert button{margin-top:8px;width:100%;color:var(--ink)}
-.shot{position:relative;flex:none;background:#1c2023;border-radius:5px;overflow:hidden;aspect-ratio:16/9}
-.shot canvas{width:100%;height:100%;display:block}
-.shot span{position:absolute;inset:0;display:grid;place-items:center;color:#c5cbcf;font-size:14px}
-aside h2{font-size:16.5px;font-weight:700;line-height:1.35}
-aside h3{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:5px}
-.kv{margin:0;font-size:14px}.kv div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
-.kv dt{color:var(--mute);flex:none}.kv dd{margin:0;text-align:right}
 .mark{background:var(--yellow);padding:1px 7px;border-radius:3px}
 .bar{font-size:14px;margin-top:8px}.bar div{display:flex;justify-content:space-between}
 .bar p{height:5px;background:#e8ebec;margin-top:4px}.bar i{display:block;height:100%;background:var(--blue)}.bar.g i{background:var(--green)}.bar.r i{background:var(--red)}
-.acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:#fff;padding:10px 0 16px;margin-bottom:-16px}
-.acts .w{grid-column:1/-1}
 .ib{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 
 /* 選單 */
-#menu{position:absolute!important;right:16px;top:70px;z-index:5;width:min(380px,calc(100% - 32px));max-height:calc(100% - 90px);overflow:auto;background:#fff;color:var(--ink);border-radius:7px;padding:14px 16px;box-shadow:0 14px 40px #0006}
+#menu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:14;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#fff;color:var(--ink);border-radius:7px;padding:14px 16px;box-shadow:0 0 0 100vmax #0a0d1080}
 #menu header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 #menu header h2{font-size:18px;font-weight:500}
 #menu header button{border:0;font-size:20px;padding:0 12px;margin-right:-10px}
@@ -111,10 +94,10 @@ aside h3{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:5px
 .warn{font-size:13.5px;margin-top:8px;color:#7a4a00}
 
 /* 其他頁 */
-.page{background:#fff;height:100dvh;overflow:auto;padding:26px clamp(16px,3vw,40px) 60px}
+.page{background:var(--soft);height:100dvh;overflow:auto;padding:26px clamp(16px,3vw,40px) 60px}
 .page>*{max-width:1040px}
 .page header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.page h1{font-size:28px;font-weight:500;line-height:1.2}
+.page h1{font-size:30px;font-weight:700;line-height:1.2}
 .page header .r{display:flex;gap:8px;flex-wrap:wrap}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr) auto 84px 44px;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 .item img,.item .ph{width:64px;height:64px;object-fit:cover;border-radius:5px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--mute)}
@@ -125,29 +108,32 @@ aside h3{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:5px
 .sum{border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:flex-end;padding:14px 0;align-items:baseline}
 .sum strong{font:500 34px/1 var(--num)}
 .stock{grid-template-columns:64px minmax(0,1fr) 150px}
-.stock .bar{margin:0}
+.stock .bar{margin:0}.stock details{grid-column:2/4}.stock summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--steel);font-weight:500;text-decoration:underline;text-underline-offset:3px}.stock form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;padding-bottom:8px}.stock label{font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.tools input{flex:1 1 220px;max-width:340px}
+.bands{display:grid;gap:18px;max-width:560px!important}.band{border:1.5px solid var(--ink);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;break-inside:avoid}.band b{font-size:21px}.band .bc{width:260px;max-width:none;height:62px;grid-row:1/3;grid-column:2}@media screen and (max-width:640px){.band{grid-template-columns:1fr}.band .bc{grid-row:auto;grid-column:1}}
 .empty{border-top:1px solid var(--line);padding:44px 0;color:var(--mute)}
 .form+.form{margin-top:36px}#qr svg{display:block;width:min(280px,100%);height:auto;border:1px solid var(--line);border-radius:8px}
 .form{display:grid;gap:16px;max-width:520px}.form label{font-weight:500}.form label input{margin-top:5px;font-weight:400}.form small{color:var(--mute);font-weight:400}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#fff;border-radius:7px;padding:8px 10px 8px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 28px #0006;max-width:calc(100vw - 32px)}
 #toast button{background:none;border:0;color:var(--yellow)}
-@media(max-width:1080px){#app{grid-template-columns:64px minmax(0,1fr)}nav button span,nav b,.brand span{display:none}nav button{justify-content:center;padding:0}.brand{justify-content:center;padding:0 0 18px}#scan{grid-template-columns:minmax(0,1fr) 280px}}
-@media(max-width:860px),(max-height:620px){.tip p{display:none}}
+#sl,#us,#hs,.page>.form{background:#fff;border:1px solid var(--line);border-top:4px solid #005eb8;padding:16px 20px}.page>.form+.form{margin-top:0}.page>.form{margin-bottom:28px;margin-top:0!important}#us,#hs{margin-bottom:28px!important}.page>.form,#us,#hs{max-width:640px!important}#sl{padding-top:4px}#sl .item:first-child{border-top:0}
+.pm{display:flex;flex-wrap:wrap;gap:0 20px}.pm label{display:flex;align-items:center;gap:8px;min-height:44px}.pm input{width:22px;height:22px;accent-color:#005eb8;margin:0}.usr{border-bottom:1px solid var(--line);padding-bottom:4px}.pw summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#005eb8;text-decoration:underline;text-underline-offset:3px}.pw form{padding:4px 0 14px}
+.opt span[aria-hidden]{flex:none}
+#login{min-height:100dvh;background:var(--soft);display:grid;place-items:center;padding:20px}.lg{width:min(860px,100%);display:grid;grid-template-columns:1fr 1.15fr;background:#fff;border:1px solid var(--line)}.lb{background:#005eb8;color:#fff;padding:44px 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}.lb svg{width:54px;height:54px;fill:#fff;margin-bottom:auto}.lb h1{font-size:30px;line-height:1.25}#lf{padding:34px;display:grid;gap:12px;align-content:start;min-height:380px}#lf h2{font-size:22px}#lf .opt{min-height:64px;font-size:18px;padding:8px 6px}#lf label{font-weight:500}#lf input{height:54px;font-size:24px;letter-spacing:.3em;margin-top:5px}
+@media(max-width:760px){.lg{grid-template-columns:1fr}.lb{padding:22px 20px}.lb svg{width:38px;height:38px;margin:0}.lb h1{font-size:24px}#lf{padding:22px 20px;min-height:0}}
+@media(max-width:1080px){#app{grid-template-columns:80px minmax(0,1fr)}nav{padding:18px 6px}nav button span{white-space:nowrap}.brand span{display:none}nav button{flex-direction:column;justify-content:center;gap:3px;padding:8px 0;font-size:12px}.brand{justify-content:center;padding:0 0 18px}#pat button{min-height:40px}}
 @media(max-width:760px){
 html,body{height:auto}
 #app{display:block;height:auto;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 nav{position:fixed;inset:auto 0 0;z-index:10;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
-.brand,nav .sp{display:none}nav button{flex:1;flex-direction:column;gap:1px;font-size:13px;min-height:48px}nav button span{display:block}
-#scan{display:block;height:auto}#stage{min-height:min(640px,82dvh)}
-.top{padding:12px 16px;gap:8px}.top .end{margin:0;width:100%}.top select{flex:1;max-width:none}
-.mid{min-height:340px}.glass{right:16px;width:auto;display:flex;gap:14px;padding:2px 12px}.glass div{flex:1;border:0;padding:6px 0}.glass b{font-size:24px}.tip{padding:7px 12px;width:auto;max-width:calc(100% - 32px)}aside{scroll-margin-top:0}
-.cards{grid-template-columns:minmax(0,1fr)}.cards section{min-height:0}
-#menu{top:112px;max-height:none}
-aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-index:3}
+.brand,nav .sp,.me{display:none}nav button{flex:1;flex-direction:column;gap:1px;font-size:13px;min-height:48px}nav button span{display:block}
+#scan{display:flex;flex-direction:column;height:auto;background:#fff}#side{display:contents}
+#pat{order:1;margin:0}#stage{order:2;min-height:min(660px,79dvh)}#pics li{flex-basis:calc((100% - 30px)/3.6)}#ask{grid-template-columns:104px minmax(0,1fr);gap:12px}#order{order:3;padding:16px 16px 0}
+.pay{bottom:calc(60px + env(safe-area-inset-bottom));z-index:3}
 .page{height:auto;min-height:100dvh}
 .item{grid-template-columns:52px minmax(0,1fr) 44px;gap:8px 12px}.item img,.item .ph{width:52px;height:52px}
 .item .x{grid-column:3;grid-row:1}.item .qty{grid-column:2;justify-self:start}.item .amt{grid-column:2/4;grid-row:2;justify-self:end}
-.stock .bar{grid-column:2/4}
+.stock .bar,.stock details{grid-column:1/4}
 #toast{bottom:calc(74px + env(safe-area-inset-bottom));width:max-content}}
 #sheet{position:fixed;inset:0;z-index:15;background:#0a0d10a6;display:grid;place-items:center;padding:16px}
 #sheet .card{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:12px;padding:20px;display:grid;gap:9px;box-shadow:0 18px 50px #0007}
@@ -171,39 +157,36 @@ aside{overflow:visible}.acts{bottom:calc(60px + env(safe-area-inset-bottom));z-i
 .ft{margin-top:16px!important;font-size:12.5px;color:var(--mute);text-align:center}
 @media screen and (max-width:640px){.hd{grid-template-columns:1fr 1fr}.ti{grid-column:1/-1;grid-row:1}.who,.s2 .who{grid-template-columns:1fr}.paper td,.paper th{padding:7px 4px}.paper table{font-size:13.5px}.due2{display:block}.due2 p:last-child{justify-content:space-between}.nt,.s2{grid-template-columns:1fr}.nt .sg{margin-top:26px}}
 @media print{@page{size:A4;margin:12mm 13mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body,#app{display:block;height:auto;background:#fff;padding:0}nav,.np,#toast,#sheet,#vid,.view:not(#bill){display:none!important}.page{height:auto;min-height:0;overflow:visible;padding:0}.paper{border:0;padding:0;max-width:none!important}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#ln{animation:none;top:48%}}
 </style>
 </head>
 <body>
 <div id="app">
 <nav aria-label="主選單">
-<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#e9eef1"/><rect x="5" y="12" width="24" height="10" rx="5" transform="rotate(-38 17 17)" fill="#2c5364"/><rect x="13" y="13" width="8" height="8" transform="rotate(-38 17 17)" fill="#9cc6e6"/></svg><span>敷料<br>即時掃描</span></div>
-<button data-v="scan"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg><span>掃描</span></button>
-<button data-v="list"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>帳單</span><b class="n" id="cnt"></b></button>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><rect x="5" y="12" width="24" height="10" rx="5" transform="rotate(-38 17 17)" fill="#005eb8"/><rect x="13" y="13" width="8" height="8" transform="rotate(-38 17 17)" fill="#9cc6e6"/></svg><span>敷料<br>即時掃描</span></div>
+<button data-v="scan"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg><span>掃描醫藥</span></button>
 <button data-v="stock"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>庫存</span></button>
+<button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg><span>帳號管理</span></button>
 <div class="sp"></div>
-<button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>設定</span></button>
+<div class="me"><span id="nu"></span><button data-out>登出</button></div>
 </nav>
 
+<main id="login" class="view" hidden></main>
 <main id="scan" class="view">
-<div id="stage">
-<canvas id="cv" role="img" aria-label="即時影像"></canvas><div id="shade"></div>
-<div class="top"><h1>即時掃描</h1><span class="src" id="src" role="status"><i></i><span></span></span>
-<div class="end"><select id="pt" aria-label="病人"></select><button id="menuBtn" aria-expanded="false" aria-controls="menu">操作選單</button></div></div>
+<section id="stage" aria-label="辨識">
+<canvas id="cv" role="img" aria-label="相機畫面"></canvas><div id="shade"></div>
+<div class="top"><p>辨識</p><span class="src" id="src"><i></i><span></span></span></div>
 <div class="mid">
-<div class="tip" role="status"><small id="tS"></small><b id="tT"></b><p id="tP"></p></div>
-<div id="start"><h2>掃描敷料</h2><p>有包裝就對準條碼；拆開的敷料請整片入鏡，手機拿直的。</p><p id="camErr" role="alert" hidden></p><button class="go" data-a="cam">開啟相機</button><button data-a="demo">先看範例</button></div>
-<div class="glass"><div id="mB"><span>亮度</span><b></b><small>%</small></div><div id="mS"><span>清晰度</span><b></b><small>/ 100</small></div><div id="mT"><span>穩定度</span><b></b><small>%</small></div></div>
-</div>
-<div class="prog"><div><span id="pL">掃描完成度</span><b><span id="pN">0</span><small>%</small></b></div><div class="track" role="progressbar" aria-label="掃描完成度" aria-valuemin="0" aria-valuemax="100" id="pb"><i></i></div></div>
-<div id="cambar"></div>
-<div class="cards"><section><h2>本次費用</h2><div class="cost" id="cost"></div></section><section><h2>清晰度變化</h2><svg id="wave" role="img" aria-label="最近 30 秒的影像清晰度"></svg></section></div>
-<div id="menu" hidden></div>
-</div>
-<aside id="panel"></aside>
+<div id="start"><h1 id="stT"></h1><p id="stP" class="mute"></p><p id="camErr" role="alert" hidden></p><button class="go" data-a="cam">開啟相機</button><div class="lks"><button data-a="pick" id="stK"></button><button data-a="demo">看範例</button></div></div>
+<i id="ln" aria-hidden="true"></i><p id="tT" role="status"></p>
 <div id="sheet" hidden></div>
+</div>
+<div id="cambar"></div>
+<section id="pics" aria-label="已辨識敷料的外觀"></section>
+</section>
+<aside id="side"><section id="pat" aria-label="病人資訊"></section><section id="order"></section></aside>
+<div id="menu" role="dialog" aria-label="選擇" hidden></div>
 </main>
-<main id="list" class="view page" hidden></main>
 <main id="bill" class="view page" hidden></main>
 <main id="stock" class="view page" hidden></main>
 <main id="set" class="view page" hidden></main>
@@ -364,9 +347,21 @@ const money = n => Number(n).toLocaleString('zh-TW');
 // 計價規則（跟原本的計價網站相同）：只有自費要跟病人收；健保特材向健保申報，一般含在處置費
 const due = (b, n) => b === '自費' ? n : 0, amt = (b, n) => b === '自費' ? money(n) : b === '健保特材' ? '健保申報' : '含處置費';
 const COL = { 一般: '#9cc6e6', 健保特材: '#3f8f5b', 自費: '#2f78b7' };
-let recs = load('recs', null), pt = load('pt', SEED.patients[0].mrn), cfg = load('cfg', { model: '-ucoql/dressing-rhm0g-1-rfdetr-small-t1', key: '' });
+let recs = load('recs', null), pt = load('pt', null), cfg = load('cfg', { model: '-ucoql/dressing-rhm0g-1-rfdetr-small-t1', key: '' });
 recs = (recs || []).filter(r => !/^s\d$/.test(r.id)); // 舊版內建的範例紀錄不算進帳單
-let bills = load('bills', []);
+let bills = load('bills', []), pics = load('pics', []); // pics：最近掃過的照片，只存在這台裝置
+const patient = () => SEED.patients.find(p => p.mrn === pt); if (!patient()) pt = null;
+const restock = (a, k = 1) => { const p = byId(a.pid), b = p?.batches.find(b => b.lot === a.lot && b.exp === a.exp); if (b) { b.qty += a.qty * k; if (k < 0 && b.qty <= 0) p.batches.splice(p.batches.indexOf(b), 1); } else if (p && k > 0) p.batches.push({ lot: a.lot, exp: a.exp, qty: a.qty }); };
+let added = load('added', []); added.forEach(a => restock(a));
+// 帳號：示範用。名單和密碼雜湊只存在這台裝置，沒有伺服器，正式上線要換成醫院的登入系統
+// demo 是公開的示範密碼（登入畫面會寫出來），改過密碼後就換成加鹽雜湊
+let users = load('acc', [{ id: 'a1', name: '示範管理員', role: '管理員', on: true, stock: true, admin: true, demo: '9000' }, { id: 'a2', name: '示範護理師', role: '護理師', on: true, stock: true, admin: false, demo: '1111' }, { id: 'a3', name: '示範醫師', role: '醫師', on: true, stock: false, admin: false, demo: '2222' }]);
+let me = null; try { me = sessionStorage.getItem('dscan.me'); } catch {}
+const staffNow = () => users.find(u => u.id === me && u.on), can = k => !!staffNow()?.[k], saveU = () => save('acc', users);
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hashPin(pin, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']); return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 150000, salt: new TextEncoder().encode(salt) }, k, 256)); }
+async function setPin(u, pin) { u.salt = hex(crypto.getRandomValues(new Uint8Array(12))); u.hash = await hashPin(pin, u.salt); delete u.demo; }
+const okPin = async (u, pin) => u.demo ? pin === u.demo : !!u.hash && await hashPin(pin, u.salt) === u.hash;
 
 // 先到期先用；過期的批號不算可用
 function pick(p) { const b = p.batches.filter(b => b.exp >= today() && left(p, b) > 0).sort((a, b) => a.exp.localeCompare(b.exp))[0]; return b && { lot: b.lot, exp: b.exp }; }
@@ -376,7 +371,7 @@ const mine = () => recs.filter(r => r.mrn === pt && !r.bill); // 還沒結帳的
 
 // ---------- 影像來源 ----------
 const cv = $('cv'), g = cv.getContext('2d'), vid = $('vid');
-let shotI = 0, scene = null, stream = null, frozen = false, prog = 0, hit = null, hist = [], M = { b: 0, s: 0, t: 0 }, prev = null, busy = false, noteMsg = '', demo = false;
+let shotI = 0, scene = null, stream = null, frozen = false, prog = 0, hit = null, M = { b: 0, s: 0, t: 0 }, prev = null, busy = false, noteMsg = '', demo = false;
 const tiny = document.createElement('canvas'); tiny.width = 160; tiny.height = 120; const tg = tiny.getContext('2d', { willReadFrequently: true });
 const imgs = {};
 SHOTS.forEach(s => { const i = new Image(); i.onload = () => { imgs[s.id] = feather(i); }; i.src = s.src; });
@@ -390,7 +385,7 @@ function feather(i) { // 邊緣淡出，讓直式照片融入寬畫面
   return { c, b };
 }
 function size() { const r = $('stage').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); }
-new ResizeObserver(() => { size(); draw(); wave(); }).observe($('stage'));
+new ResizeObserver(() => { size(); draw(); }).observe($('stage'));
 function draw() {
   const W = cv.width, H = cv.height; if (W < 2) return;
   if (stream) { if (!vid.videoWidth) return; const k = Math.max(W / vid.videoWidth, H / vid.videoHeight), w = vid.videoWidth * k, h = vid.videoHeight * k; g.drawImage(vid, (W - w) / 2, (H - h) / 2, w, h); return; }
@@ -399,8 +394,7 @@ function draw() {
   g.imageSmoothingQuality = 'high'; g.drawImage(im.b, 0, 0, W, H);
   // 手持晃動：開始時較大，對準後變小
   const amp = still * W * .0035 * (prog < 25 ? 1.5 : .6), dx = Math.sin(t * 1.1) * amp + Math.sin(t * 2.7) * amp * .4, dy = Math.cos(t * .9) * amp;
-  const wide = W > 1.1 * H, k = Math.min(W * (wide ? .62 : 1.12) / im.c.width, H * (wide ? 1.06 : .72) / im.c.height), w = im.c.width * k, h = im.c.height * k;
-  const x = (W - w) / 2 + dx + W * (W / (devicePixelRatio || 1) > 500 ? .13 : 0), y = (wide ? H * .4 : H * .4) - h / 2 + dy;
+  const k = Math.min(W / im.c.width, H / im.c.height), w = im.c.width * k, h = im.c.height * k, x = (W - w) / 2 + dx, y = (H - h) / 2 + dy;
   g.drawImage(im.c, x, y, w, h);
   if (hit && hit.id === s.id) box(x + s.box[0] * w, y + s.box[1] * h, (s.box[2] - s.box[0]) * w, (s.box[3] - s.box[1]) * h);
 }
@@ -417,37 +411,30 @@ function measure() {
   if (prev) for (let i = 0; i < 19200; i++) df += Math.abs(a[i] - prev[i]);
   const v = e2 / n - (e / n) ** 2;
   M = { b: Math.round(sum / 19200 / 2.55), s: Math.min(100, Math.round(100 * (1 - Math.exp(-Math.sqrt(v) / 32)))), t: Math.max(0, Math.round(100 - df / 19200 * 6)) }; if (!prev) { prev = a; return; } prev = a;
-  if (M.s) hist.push(M.s); if (hist.length > 150) hist.shift();
   const ok = { b: M.b >= 25 && M.b <= 88, s: M.s >= 25, t: M.t >= 80 };
-  [['mB', 'b'], ['mS', 's'], ['mT', 't']].forEach(([id, k]) => { $(id).querySelector('b').textContent = M[k]; $(id).classList.toggle('bad', !ok[k]); });
-  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = stream ? Math.min(90, prog + 10) : Math.min(100, prog + 4); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
-  wave();
+  if (!hit && !busy) { if (ok.b && ok.s && ok.t) prog = stream ? Math.min(90, prog + 10) : Math.min(100, prog + 25); else prog = Math.max(0, prog - 1); if (prog >= 100) capture(); tip(ok); }
 }
-function setProg() { $('pN').textContent = prog; $('pb').firstElementChild.style.width = prog + '%'; $('pb').setAttribute('aria-valuenow', prog); }
-function tip(ok) {
+let bandMsg = '';
+function tip(ok) { // 畫面上只留一句話
   let s;
-  if (busy) s = ['第 2 步', '辨識中', stream && cfg.key && !engReady ? '影像辨識準備中，約需半分鐘。' : '請稍候。'];
-  else if (hit) s = hit.done ? ['完成', '已加入帳單', '按「繼續掃描」掃下一個。'] : ['第 3 步', '確認品項', '核對名稱、尺寸與效期，再加入帳單。'];
-  else if (frozen) s = ['已暫停', '畫面定格中', '按「繼續」恢復即時影像。'];
-  else if (noteMsg) s = ['需要你選擇', '沒有認出品項', '從操作選單選擇品項，或再拍一次。'];
-  else if (ok && !ok.b) s = M.b < 25 ? ['第 1 步', '光線太暗', '移到較亮的地方。'] : ['第 1 步', '光線太亮', '避開反光。'];
-  else if (ok && !ok.s) s = ['第 1 步', '對準敷料包裝', '靠近一點，讓文字清楚。'];
-  else if (ok && !ok.t) s = ['第 2 步', '拿穩手機', '畫面晃動，掃描會暫停。'];
-  else s = ['第 2 步', stream ? '辨識中，整片入鏡' : '保持不動', '認出來就會自動顯示。'];
-  if (stream && !hit && !busy && !noteMsg && cfg.key && !engReady) s = ['可以先掃條碼', '影像辨識準備中', '約需半分鐘，準備好會自動開始。網頁不要關掉。'];
-  else if (stream && !hit && !busy && !noteMsg && !frozen && miss >= 5) s = ['還在辨識', '靠近一點，或換個角度', '敷料整片入鏡；有包裝請對準條碼。'];
-  ['tS', 'tT', 'tP'].forEach((id, i) => { if ($(id).textContent !== s[i]) $(id).textContent = s[i]; }); setProg();
-}
-function wave() {
-  const el = $('wave'), W = el.clientWidth, H = 108; if (!W) return; const x0 = 26, y = v => 8 + (1 - v / 100) * 78, x = i => x0 + (W - x0 - 6) * (i + 150 - hist.length) / 149;
-  let s = [0, 50, 100].map(v => `<path d="M${x0} ${y(v)}H${W - 6}" stroke="#cfd5d8" stroke-dasharray="2 3"/><text x="${x0 - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('') + [[0, '30 秒前', 'start'], [149, '現在', 'end']].map(([i, l, a]) => `<text x="${i ? W - 6 : x0}" y="104" text-anchor="${a}">${l}</text>`).join('');
-  if (hist.length > 1) { const p = hist.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L'); s += `<path d="M${x(0)} ${y(0)}L${p}L${x(hist.length - 1)} ${y(0)}" fill="#dcebf6"/><path d="M${p}" fill="none" stroke="#2f78b7" stroke-width="2"/>`; }
-  el.innerHTML = `<g font-size="12" fill="#5d666d" font-family="Red Hat Display,Noto Sans TC,sans-serif">${s}</g>`;
+  if (hit) s = '請在下方確認';
+  else if (busy) s = stream && cfg.key && !engReady && pt ? '影像辨識準備中，約需半分鐘' : '辨識中，請稍候';
+  else if (noteMsg) s = '沒有認出來';
+  else if (!pt) s = bandMsg || '對準手環上的條碼';
+  else if (ok && !ok.b) s = M.b < 25 ? '光線太暗' : '太亮了，避開反光';
+  else if (stream && cfg.key && !engReady) s = '可以先掃條碼，影像辨識準備中';
+  else if (stream && miss >= 5) s = '靠近一點，或換個角度';
+  else s = stream ? '對準敷料，整片入鏡' : '範例影像，不是真的在辨識';
+  if ($('tT').textContent !== s) $('tT').textContent = s;
 }
 
 // ---------- 擷取與辨識 ----------
-const snapC = document.createElement('canvas'); snapC.width = 640; snapC.height = 360;
-function grab() { if (!frozen) draw(); const x = snapC.getContext('2d'), W = cv.width, H = cv.height, k = Math.max(640 / W, 360 / (H * .8)); x.fillStyle = '#1c2023'; x.fillRect(0, 0, 640, 360); x.drawImage(cv, (640 - W * k) / 2, (360 - H * k * .8) / 2, W * k, H * k); }
+const snapC = document.createElement('canvas'); snapC.width = 640; snapC.height = 480;
+function grab() { if (!frozen) draw(); const x = snapC.getContext('2d'), W = cv.width, H = cv.height, k = Math.max(640 / W, 480 / H); x.fillStyle = '#1c2023'; x.fillRect(0, 0, 640, 480); x.drawImage(cv, (640 - W * k) / 2, (480 - H * k) / 2, W * k, H * k); }
+function keepPic(pid) { const c = document.createElement('canvas'); c.width = 320; c.height = 240; c.getContext('2d').drawImage(snapC, 0, 0, 320, 240); pics = [{ pid, t: Date.now(), img: c.toDataURL('image/jpeg', .72) }, ...pics].slice(0, 24); save('pics', pics); }
+// 病人手環：條碼內容就是病歷號，要跟名單完全相同才算
+const findBand = L => SEED.patients.find(p => L.some(x => String(x).trim() === p.mrn));
+function setBand(p) { navigator.vibrate?.(60); bandMsg = ''; setPt(p.mrn); reset(); toast(`已確認病人：${p.name}`); }
 function gs1(t) { // 支援 (01)… 括號格式與掃描器原始格式
   const o = {}; t = String(t).replace(/^\][A-Za-z]\d/, '');
   if (t[0] === '(') { for (const m of t.matchAll(/\((\d{2})\)([^(]+)/g)) o[m[1]] = m[2]; }
@@ -498,14 +485,17 @@ const aiming = () => stream && vid.videoWidth && !hit && !busy && !frozen && !no
 function shot(max) { const m = Math.min(1, max / Math.max(vid.videoWidth, vid.videoHeight)), c = document.createElement('canvas'); c.width = vid.videoWidth * m; c.height = vid.videoHeight * m; c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height); return c; }
 function liveHit(r, tok) { if (tok !== scanNo || !aiming()) return; draw(); frozen = true; grab(); navigator.vibrate?.(60); setHit(r); }
 async function liveCode() {
-  let t = performance.now(); const tok = scanNo;
-  if (aiming()) try { const r = matchCode(await readCodes(shot(1280))); if (r) liveHit(r, tok); } catch {}
-  setTimeout(liveCode, Math.max(120, performance.now() - t));
+  const tok = scanNo;
+  if (aiming()) try { const L = await readCodes(shot(1280));
+    if (pt) { const r = matchCode(L); if (r) liveHit(r, tok); }
+    else if (tok === scanNo && aiming()) { const p = findBand(L); if (p) setBand(p); else if (L.length) { bandMsg = matchCode(L) ? '這是敷料，請先掃病人手環' : '名單裡沒有這個手環號碼'; tip(); } }
+  } catch {}
+  setTimeout(liveCode, 60);
 }
 let last = '', miss = 0; // miss：連續幾張沒認出來，用來給提示
 async function liveModel() {
   const tok = scanNo;
-  if (aiming() && engReady) try {
+  if (pt && aiming() && engReady) try {
     const L = await detect(shot(640)), top = L[0], id = sure(L) ? top.id : '';
     if (tok === scanNo && aiming()) {
       if (id && (id === last || top.conf >= .9 && id !== 'cvs-film')) liveHit({ id, how: `影像辨識 ${Math.round(top.conf * 100)}%` }, tok); // 很有把握時一張就認定，否則要連續兩張一致
@@ -516,7 +506,7 @@ async function liveModel() {
   setTimeout(liveModel, 30);
 }
 async function capture() {
-  if (busy) return; busy = true; prog = 100; noteMsg = ''; const live = !!stream, tok = scanNo;
+  if (busy || !pt) return; busy = true; prog = 100; noteMsg = ''; const live = !!stream, tok = scanNo;
   if (live) { draw(); frozen = true; } tip(); mode(); let r = null, why = '';
   if (!live) { grab(); const s = SHOTS[shotI]; r = { id: s.id, lot: byId(s.id).batches[0].lot, exp: byId(s.id).batches[0].exp, how: '範例標註' }; }
   else {
@@ -529,72 +519,59 @@ async function capture() {
     } catch (e) { why = e.message + ' '; }
   }
   busy = false; if (tok !== scanNo) return;
-  if (r) setHit(r); else { noteMsg = why + (cfg.model && cfg.key ? '認不出來，為了避免記錯帳，不幫你猜。' : '沒有讀到條碼，也還沒設定影像辨識。') + '有包裝請對準條碼再掃一次，或手動選擇。'; openMenu(true); tip(); panel(); }
+  if (r) setHit(r); else { noteMsg = why + (cfg.model && cfg.key ? '認不出來，為了避免記錯帳，不幫你猜。' : '沒有讀到條碼，也還沒設定影像辨識。') + '請再掃一次，或從下面選。'; tip(); panel(); openMenu(); }
 }
 let scanNo = 0;
-function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.exp || r.how === '手動選擇' }; if (!hit.exp) Object.assign(hit, pick(p) || { lot: p.batches[0].lot, exp: p.batches[0].exp }); prog = 100; noteMsg = ''; sheetOff = false; tip(); panel(); draw(); $('shT').focus({ preventScroll: true }); }
-let sheetOff = false;
-function sheet() {
-  const el = $('sheet'); el.hidden = !hit || sheetOff; if (el.hidden) return;
-  const p = hit.p, bad = hit.exp < today(), alt = pick(p), L = mine(), sum = L.reduce((n, r) => n + due(byId(r.pid).billing, byId(r.pid).price * r.qty), 0), who = SEED.patients.find(x => x.mrn === pt);
-  el.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="shT">` + (hit.done
-    ? `<p class="st ok" id="shT" tabindex="-1">✓ 已加入帳單</p><h2>${esc(p.name)} × ${hit.qty}</h2><p class="tot"><span>${esc(who.name)}・共 ${L.length} 項</span><b class="n">NT$ ${money(sum)}</b></p><button class="go" data-a="next">繼續掃描</button><button class="big" data-a="bill">輸出繳費單</button><button class="lk" data-a="undo">取消這一筆</button>`
-    : `<p class="st${bad || hit.block ? ' bad' : ' ok'}" id="shT" tabindex="-1">${bad ? '這一批已過期，不可使用' : hit.block ? '這一批庫存不足' : hit.how === '手動選擇' ? '✓ 已選擇品項' : '✓ 掃描完成'}</p><button class="shut" data-a="shut" aria-label="關閉，看詳細資料">×</button><h2>${esc(p.name)}</h2><p class="mute">${esc(p.size)}</p>
-<p class="mute">批號 <span class="n">${esc(hit.lot)}</span>・效期 <span class="n">${esc(hit.exp)}</span></p>${hit.guess && !bad ? '<p class="alert warnb"><b>批號和效期來自庫存資料，請看包裝上的日期。</b></p>' : ''}<p class="mute sm">${esc(p.billing)}・${esc(hit.how)}</p>
+function setHit(r) { const p = byId(r.id); hit = { ...r, p, qty: 1, guess: !r.exp || r.how === '手動選擇' }; if (!hit.exp) Object.assign(hit, pick(p) || { lot: p.batches[0].lot, exp: p.batches[0].exp }); prog = 100; noteMsg = ''; $('toast').hidden = true; if (r.how !== '手動選擇') keepPic(r.id); tip(); panel(); draw(); $('shT').focus({ preventScroll: true }); }
+function ask() { // 在下方外觀區確認，不擋住相機畫面
+  const p = hit.p, bad = hit.exp < today(), alt = pick(p), known = p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp), man = hit.how === '手動選擇';
+  hit.block = bad || (known ? left(p, known) : avail(p)) < hit.qty;
+  const warn = bad ? '這一批已過期，不可使用。' : hit.block ? '這一批庫存不足。' : '', note = hit.guess && !bad ? '批號和效期來自庫存，請看包裝。' : '';
+  return `<div id="ask" role="group" aria-labelledby="shT"><div class="ap">${man ? thumb(p) : `<img src="${pics[0].img}" alt="剛才辨識的畫面">`}</div><div class="ai"><h2 id="shT" tabindex="-1">${esc(p.name)}</h2><p class="mute">${esc(p.size)}　批號 <span class="n">${esc(hit.lot)}</span>　效期 <span class="n">${esc(hit.exp)}</span></p>${warn ? `<p class="wb">${warn}</p>` : ''}${note || p.caution ? `<p class="wn">${note}${p.caution ? ' 注意：' + esc(p.caution) : ''}</p>` : ''}
 <div class="tot"><div class="qty"><button data-a="q-" aria-label="減少"${hit.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${hit.qty}</span><button data-a="q+" aria-label="增加">＋</button></div><b class="n">${p.billing === '自費' ? 'NT$ ' : ''}${amt(p.billing, p.price * hit.qty)}</b></div>
-${bad && alt ? `<button class="go" data-a="alt">改用批號 ${esc(alt.lot)}（${esc(alt.exp)}）</button>` : `<button class="go" data-a="addgo"${hit.block ? ' disabled' : ''}>加入，繼續掃描</button><button class="big" data-a="addbill"${hit.block ? ' disabled' : ''}>加入並輸出繳費單</button>`}<div class="two"><button data-a="wrong">不是這個</button><button data-a="re">重新掃描</button></div>`) + '</div>';
+<div class="ab"><button data-a="wrong">不是這個</button>${bad && alt ? `<button class="go" data-a="alt">改用批號 ${esc(alt.lot)}</button>` : `<button class="go" data-a="add"${hit.block ? ' disabled' : ''}>加入</button>`}</div></div></div>`;
 }
-const jump = id => { if (innerWidth <= 760 && !$('scan').hidden) $(id).scrollIntoView({ block: 'start' }); }; // 手機：結果與過期警告直接捲到眼前
+const jump = () => { if (innerWidth <= 760 && !$('scan').hidden) scrollTo(0, 0); };
 function reset(next) { scanNo++; miss = 0; last = ''; if (next && !stream) shotI = (shotI + 1) % SHOTS.length; hit = null; prog = 0; frozen = false; busy = false; noteMsg = ''; prev = null; closeMenu(); draw(); tip(); panel(); jump('stage'); }
 
-// 三種狀態：還沒開始（顯示開始畫面）、範例、相機
+// 三種狀態：還沒開始、範例、相機；沒有病人時整頁只留「掃描病人手環」
 function mode() {
-  $('scan').classList.toggle('idle', !stream && !demo && !hit);
-  const h = stream ? (hit || noteMsg ? '<button class="go" data-a="re">再掃一次</button>' : `<button class="go" data-a="snap"${busy ? ' disabled' : ''}>拍照辨識</button>`) + '<button data-a="cam">關閉相機</button>' : '<button class="go" data-a="cam">開啟相機</button>' + (demo ? '<button data-a="exit">結束範例</button>' : '');
+  $('scan').classList.toggle('idle', !stream && !demo && !hit); $('scan').classList.toggle('none', !pt);
+  $('stT').textContent = pt ? '辨識敷料' : '掃描病人手環'; $('stP').textContent = pt ? '拆開的敷料整片入鏡，有包裝就對準條碼。' : '先確認病人，再開始辨識敷料。'; $('stK').textContent = pt ? '手動選擇' : '從名單選病人';
+  const h = stream ? (noteMsg ? '<button class="go" data-a="re">繼續辨識</button>' : '') + `<button data-a="pick">${pt ? '手動選擇' : '從名單選'}</button><button data-a="cam">關閉相機</button>` : '<button class="go" data-a="cam">開啟相機</button><button data-a="next">換下一個</button><button data-a="exit">結束範例</button>';
+  $('src').className = 'src' + (stream ? ' on' : ''); $('src').lastElementChild.textContent = stream ? '相機已連線' : demo ? '範例影像' : '尚未開始';
   if ($('cambar').innerHTML !== h) $('cambar').innerHTML = h;
 }
 function camErr(m) { $('camErr').hidden = !m; $('camErr').textContent = m || ''; }
 function panel() {
-  mode();
-  const el = $('panel'); let h = '';
-  const shot = `<div class="shot"><canvas id="sc" width="640" height="360" aria-label="擷取影像"></canvas>${hit?.noimg ? '<span>這個品項沒有樣品照片</span>' : hit || noteMsg ? '' : '<span>擷取後顯示在這裡</span>'}</div>`;
-  if (hit) {
-    const p = hit.p, bad = hit.exp < today(), alt = pick(p), n = avail(p), qual = Math.round((Math.min(100, M.s * 1.6) + M.t) / 2);
-    const known = p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp), room = known ? left(p, known) : n; hit.block = bad || room < hit.qty;
-    h = hit.done ? `<p class="alert ok">已加入帳單，庫存已扣除。</p>` : bad ? `<div class="alert bad"><b>這一批已過期，不可使用。</b>${alt ? `<button data-a="alt">改用批號 <span class="n">${esc(alt.lot)}</span></button>` : '<br>沒有其他可用批號。'}</div>` : room < 1 ? '<p class="alert bad"><b>這一批庫存不足。</b></p>' : `<p class="alert${hit.guess ? ' warnb' : ''}">${hit.guess ? '<b>效期與批號來自庫存資料，請看包裝上的日期。</b><br>' : '請核對包裝。'}資料來源：${esc(hit.how)}</p>`;
-    h += shot + `<div><h2>${esc(p.name)}</h2><p class="mute">${esc(p.brand)}</p></div>
-<dl class="kv"><div><dt>類型</dt><dd>${esc(p.type)}</dd></div><div><dt>尺寸</dt><dd>${esc(p.size)}</dd></div><div><dt>批號</dt><dd class="n">${esc(hit.lot)}</dd></div><div><dt>效期</dt><dd class="n">${bad ? '<span class="mark">已過期</span> ' : ''}${esc(hit.exp)}</dd></div><div><dt>位置</dt><dd>${esc(p.loc)}</dd></div><div><dt>計價</dt><dd>${esc(p.billing)}　<span class="n">${p.billing === '自費' ? 'NT$ ' : ''}${amt(p.billing, p.price)}</span></dd></div></dl>
-<div><h3>總覽</h3>${bar('影像品質', qual + '%', qual)}${bar('可用庫存', `${n} 片，安全量 ${p.safety}`, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>
-<div><h3>用途與注意</h3><p style="font-size:14px;margin-top:6px">${esc(p.use)}${p.caution ? `<br><b>${esc(p.caution)}</b>` : ''}</p></div>`;
-  } else h = `<p class="alert${noteMsg ? ' bad' : ''}">${noteMsg ? esc(noteMsg) : '只辨識敷料，不判斷傷口。'}</p>${shot}<div><h2>即時量測</h2><p class="mute">對準包裝，完成後會自動顯示品項、效期與庫存。</p></div><div><h3>影像來源</h3><p style="font-size:14px;margin:6px 0 10px">${stream ? '目前使用這台裝置的相機。' : demo ? '目前播放 7 張樣品實拍照片，不是真的在掃描。' : '尚未開始。'}</p><button style="width:100%" data-a="cam">${stream ? '改用範例影像' : '開啟相機'}</button></div>`;
-  if (hit || stream || demo) h += `<div class="acts">${hit ? `<button data-a="re">重新掃描</button><button data-a="next">掃描下一個</button>${hit.done ? '<button class="dark w" data-a="bill">輸出繳費單</button>' : `<button class="dark w" data-a="add"${hit.block ? ' disabled' : ''}>加入帳單</button>`}` : `<button data-a="freeze">${frozen ? '繼續' : '定格'}</button><button data-a="${noteMsg ? 're' : 'snap'}">${noteMsg ? '再拍一次' : '立即擷取'}</button><button class="dark w" data-a="next">${stream ? '重新掃描' : '換下一個樣品'}</button>`}</div>`;
-  el.innerHTML = h; if (hit ? !hit.noimg : noteMsg) $('sc').getContext('2d').drawImage(snapC, 0, 0); el.scrollTop = 0; cost(); sheet();
+  mode(); const w = patient();
+  $('pat').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>` + (w ? `<div><b>${esc(w.name)}</b><span class="mute">病歷號 <span class="n">${esc(w.mrn)}</span></span></div><button data-a="newpt">換病人</button>` : `<div><b>病人</b><span class="mute">請掃描手環</span></div><button data-a="pick">選名單</button>`);
+  $('sheet').hidden = true; $('scan').classList.toggle('got', !!hit);
+  $('pics').innerHTML = hit ? ask() : `<h2>已辨識的外觀${pics.length ? `（${pics.length} 張）` : ''}</h2><ul>${pics.map((x, i) => { const d = new Date(x.t), n = byId(x.pid)?.name || ''; return `<li><button data-a="pic" data-i="${i}" aria-label="放大：${esc(n)}"><img src="${x.img}" alt=""></button><span>${esc(n)}</span><span class="mute n">${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</span></li>`; }).join('')}${'<li><div class="no"></div><span class="mute">—</span></li>'.repeat(Math.max(0, 5 - pics.length))}</ul>`;
+  order();
 }
 const bar = (l, v, w, c = '') => `<div class="bar ${c}"><div><span>${l}</span><span class="n">${v}</span></div><p><i style="width:${Math.max(0, Math.min(100, w))}%"></i></p></div>`;
-function cost() {
-  let self = 0, nhi = 0, gen = 0; mine().forEach(r => { const p = byId(r.pid); if (p.billing === '自費') self += p.price * r.qty; else if (p.billing === '健保特材') nhi += r.qty; else gen += r.qty; });
-  $('cost').innerHTML = `<dl><div style="--c:${COL.自費}"><dt>自費</dt><dd>NT$ ${money(self)}</dd></div><div style="--c:${COL.健保特材}"><dt>健保申報</dt><dd>${nhi} 片</dd></div><div style="--c:${COL.一般}"><dt>含處置費</dt><dd>${gen} 片</dd></div><div class="due"><span>病人應繳</span><dd>NT$ ${money(self)}</dd></div></dl>`;
-  $('cnt').textContent = mine().length || '';
+function order() {
+  const L = mine(), sum = L.reduce((n, r) => { const p = byId(r.pid); return n + due(p.billing, p.price * r.qty); }, 0);
+  $('order').innerHTML = `<h2 class="hr2"><span>急救使用的敷料</span><span>金額</span></h2>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="line"><div><b>${esc(p.name)}</b><small>${esc(p.billing)}${p.billing === '自費' ? `・一片 NT$ ${money(p.price)}` : ''}</small></div><div class="amt">${p.billing === '自費' ? 'NT$ ' : ''}${amt(p.billing, p.price * r.qty)}</div><div class="qty" style="justify-self:start"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">移除</button></div>`; }).join('') : '<p class="mute" style="border-top:1px solid var(--line);padding:18px 0">辨識後會列在這裡。</p>') + `<div class="pay"><p><span>總計（病人應繳）</span><b>NT$ ${money(sum)}</b></p><button class="go" data-l="bill"${L.length ? '' : ' disabled'}>輸出繳費單</button></div>`;
 }
 $('scan').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
   if (a === 'cam') stream ? stopCam() : startCam();
-  if (a === 'demo') { demo = true; camErr(); reset(); srcTag(); }
-  if (a === 'exit') { demo = false; reset(); srcTag(); }
-  if (a === 'freeze') { frozen = !frozen; tip(); panel(); }
-  if (a === 'snap') capture();
+  if (a === 'demo') { demo = true; camErr(); if (pt) reset(); else setBand(SEED.patients[0]); }
+  if (a === 'exit') { demo = false; reset(); }
+  if (a === 'pick') openMenu();
+  if (a === 'newpt') { const o = pt; setPt(null); reset(); toast('請掃下一位病人的手環', () => { setPt(o); reset(); }); }
+  if (a === 'pic') {  const x = pics[e.target.closest('[data-i]').dataset.i], p = byId(x.pid); $('sheet').hidden = false; $('sheet').innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="已辨識的敷料"><button class="shut" data-a="unpic" aria-label="關閉">×</button><p class="st">${esc(p.name)}</p><img class="pic" src="${x.img}" alt=""><p class="mute n">${new Date(x.t).toLocaleString('zh-TW')}</p><button data-a="delpic" data-i="${pics.indexOf(x)}">刪除照片</button></div>`; }
+  if (a === 'unpic') panel();
+  if (a === 'delpic') { pics.splice(+e.target.dataset.i, 1); save('pics', pics); panel(); }
   if (a === 're') reset();
   if (a === 'next') reset(true);
-  if (a === 'golist') view('list');
   if (a === 'alt') { Object.assign(hit, pick(hit.p), { how: '庫存批號', guess: true }); panel(); }
-  if (a === 'shut') { sheetOff = true; sheet(); jump('panel'); }
-  if (a === 'wrong') { scanNo++; hit = null; noteMsg = '請選擇正確的品項，或再掃一次。'; tip(); panel(); openMenu(); jump('stage'); }
-  if (a === 'bill') bill();
+  if (a === 'wrong') { scanNo++; if (hit.how !== '手動選擇') { pics.shift(); save('pics', pics); } hit = null; noteMsg = '請選擇正確的品項，或再掃一次。'; tip(); panel(); openMenu(); }
   if (a === 'q-' && hit.qty > 1) { hit.qty--; panel(); }
   if (a === 'q+') { const k = hit.p.batches.find(b => b.lot === hit.lot && b.exp === hit.exp); if ((k ? left(hit.p, k) : avail(hit.p)) <= hit.qty) return toast('這一批庫存不足'); hit.qty++; panel(); }
-  if (a === 'undo' && hit.done) { recs = recs.filter(x => x.id !== hit.done); save('recs', recs); hit.done = null; tip(); panel(); toast('已取消這一筆'); }
-  if (['add', 'addgo', 'addbill'].includes(a) && !hit.done && !hit.block) { const r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); hit.done = r.id; if (a === 'addbill') return bill();
-    if (a === 'addgo') { const n = hit.p.name + ' × ' + hit.qty; reset(true); return toast('已加入：' + n, () => { recs = recs.filter(x => x.id !== r.id); save('recs', recs); panel(); if (!$('list').hidden) list(); }); }
-    sheetOff = false; tip(); panel(); $('shT').focus({ preventScroll: true }); } });
+  if (a === 'add' && !hit.block) { const n = hit.p.name + ' × ' + hit.qty, r = { id: 'r' + Date.now(), mrn: pt, pid: hit.p.id, qty: hit.qty, lot: hit.lot, exp: hit.exp, t: Date.now() }; recs.push(r); save('recs', recs); reset(true);
+    toast('已加入：' + n, () => { recs = recs.filter(x => x.id !== r.id); save('recs', recs); panel(); }); } });
 
 // ---------- 相機 ----------
 async function startCam() {
@@ -603,44 +580,40 @@ async function startCam() {
   if (!navigator.mediaDevices?.getUserMedia) return fail('這個瀏覽器不能用相機。如果是從 LINE 或其他 App 點進來的，請改用 Safari 或 Chrome 開啟網址。');
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } } }); vid.srcObject = stream; await vid.play(); }
   catch (e) { return fail(e.name === 'NotAllowedError' ? '相機沒有被允許。請到瀏覽器的網站設定允許使用相機，再按一次「開啟相機」。' : e.name === 'NotFoundError' ? '這台裝置找不到相機，請改用手機。' : e.name === 'NotReadableError' ? '相機正被其他 App 使用，請關閉後再試。' : '相機打不開。請改用 Safari 或 Chrome 開啟網址再試。'); }
-  demo = false; reset(); srcTag(); lib().catch(() => {}); if (cfg.key) loadModel().catch(() => {});
+  demo = false; reset(); lib().catch(() => {}); if (cfg.key) loadModel().catch(() => {});
 }
-function stopCam() { stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null; reset(); srcTag(); }
-function srcTag() { $('src').className = 'src' + (stream ? '' : ' sample'); $('src').lastElementChild.textContent = stream ? '相機已連線' : demo ? '範例影像' : '尚未開始'; }
+function stopCam() { stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null; reset(); }
 
 // ---------- 操作選單 ----------
 let sit = null, camWas = false;
-function closeMenu() { $('menu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); }
-function openMenu() { $('menu').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true'); menu(); }
+function closeMenu() { $('menu').hidden = true; }
+function openMenu() { $('menu').hidden = false; menu(); $('menu').scrollTop = 0; $('menu').querySelector('button').focus({ preventScroll: true }); }
 function menu() {
+  if (!pt) { $('menu').innerHTML = `<header><h2>選擇病人</h2><button data-m="x" aria-label="關閉">×</button></header>${SEED.patients.map(p => `<button class="opt" data-w="${p.mrn}"><span>${esc(p.name)}<small>病歷號 ${esc(p.mrn)}</small></span></button>`).join('')}`; return; }
   const G = SEED.guide[sit], L = G ? P.filter(p => G.types.includes(p.type)) : P;
   const opt = p => { const n = avail(p); return `<button class="opt" data-p="${p.id}"><span>${esc(p.name)}<small>${esc(p.size)}・${esc(p.loc)}</small></span><span class="n" style="flex:none">${n ? n + ' 片' : '無可用'}</span></button>`; };
-  $('menu').innerHTML = `<header><h2>選擇敷料</h2><button data-m="x" aria-label="關閉">×</button></header><h3 style="margin-top:0">傷口情況（由醫護判斷）</h3><div class="chips">${SEED.guide.map((s, i) => `<button data-s="${i}" aria-pressed="${i === sit}">${esc(s.title)}</button>`).join('')}</div>${G && G.caution ? `<p class="warn">${esc(G.caution)}</p>` : ''}<h3>${G ? '可考慮的品項' : '全部品項'}</h3>${L.map(p => opt(p)).join('')}`;
+  $('menu').innerHTML = `<header><h2>選擇敷料</h2><button data-m="x" aria-label="關閉">×</button></header>${noteMsg ? `<p class="alert bad" style="margin-bottom:12px">${esc(noteMsg)}</p>` : ''}<h3 style="margin-top:0">傷口情況（由醫護判斷）</h3><div class="chips">${SEED.guide.map((s, i) => `<button data-s="${i}" aria-pressed="${i === sit}">${esc(s.title)}</button>`).join('')}</div>${G && G.caution ? `<p class="warn">${esc(G.caution)}</p>` : ''}<h3>${G ? '可考慮的品項' : '全部品項'}</h3>${L.map(p => opt(p)).join('')}`;
 }
-$('menuBtn').onclick = () => $('menu').hidden ? openMenu() : closeMenu();
-$('menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return closeMenu(); if (b.dataset.s) { sit = sit === +b.dataset.s ? null : +b.dataset.s; const y = $('menu').scrollTop; menu(); $('menu').scrollTop = y; } if (b.dataset.p) { scanNo++; busy = false; const i = SHOTS.findIndex(s => s.id === b.dataset.p); if (!stream && i >= 0) { shotI = i; hit = null; frozen = false; } hit = null; if (!noteMsg) grab(); const p = byId(b.dataset.p), k = pick(p); closeMenu(); if (stream) frozen = true; setHit({ id: p.id, ...(k || {}), how: '手動選擇', noimg: !stream && i < 0 }); } });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) { sheetOff = true; sheet(); } else if (e.key === 'Escape' && !$('menu').hidden) { closeMenu(); $('menuBtn').focus(); } });
+$('menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return closeMenu(); if (b.dataset.w) return setBand(SEED.patients.find(p => p.mrn === b.dataset.w)); if (b.dataset.s) { sit = sit === +b.dataset.s ? null : +b.dataset.s; const y = $('menu').scrollTop; menu(); $('menu').scrollTop = y; } if (b.dataset.p) { scanNo++; busy = false; const i = SHOTS.findIndex(s => s.id === b.dataset.p); if (!stream && i >= 0) { shotI = i; hit = null; frozen = false; } hit = null; if (!noteMsg) grab(); const p = byId(b.dataset.p), k = pick(p); closeMenu(); if (stream) frozen = true; setHit({ id: p.id, ...(k || {}), how: '手動選擇', noimg: !stream && i < 0 }); } });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('menu').hidden) closeMenu(); else if (!$('sheet').hidden) hit ? reset() : panel(); });
 
 // ---------- 清單／庫存／設定 ----------
 const thumb = p => { const s = SHOTS.find(s => s.id === p.id); return s ? `<img src="${s.src}" alt="">` : `<div class="ph">${esc(p.type.slice(0, 2))}</div>`; };
-function list() {
-  const L = mine(), w = SEED.patients.find(p => p.mrn === pt), self = L.reduce((n, r) => n + (byId(r.pid).billing === '自費' ? byId(r.pid).price * r.qty : 0), 0);
-  $('list').innerHTML = `<header><div><h1>${esc(w.name)}的帳單</h1><p class="mute">${esc(w.bed)}・病歷號 <span class="n">${esc(w.mrn)}</span></p></div><div class="r"><select id="pt2" aria-label="病人" style="width:auto">${ptOpts()}</select><button data-l="csv"${L.length ? '' : ' disabled'}>匯出 CSV</button><button class="dark" data-l="bill"${L.length ? '' : ' disabled'}>輸出繳費單</button></div></header>` + (L.length ? L.map(r => { const p = byId(r.pid); return `<div class="item">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.billing)}・批號 ${esc(r.lot)}・效期 <span class="n">${esc(r.exp)}</span></small></div><div class="qty"><button data-l="-" data-id="${r.id}" aria-label="減少"${r.qty < 2 ? ' disabled' : ''}>−</button><span class="n">${r.qty}</span><button data-l="+" data-id="${r.id}" aria-label="增加">＋</button></div><div class="amt">${amt(p.billing, p.price * r.qty)}</div><button class="x" data-l="x" data-id="${r.id}" aria-label="移除 ${esc(p.name)}">×</button></div>`; }).join('') + `<div class="sum"><span>病人應繳　<strong>NT$ ${money(self)}</strong></span></div>` : '<p class="empty">還沒有項目。掃描敷料後會出現在這裡。</p>') + (bills.length ? `<h2 style="font-size:18px;margin:26px 0 8px">已完成的帳單</h2>` + bills.slice(-20).reverse().map(b => `<div class="old"><span><b>${esc(b.name)}</b><small class="n">${esc(b.no)}・${new Date(b.t).toLocaleString('zh-TW')}</small></span><span class="n">NT$ ${money(b.rows.reduce((n, x) => n + due(x.billing, x.price * x.qty), 0))}</span><button data-l="old" data-id="${esc(b.no)}">再印一次</button></div>`).join('') : '') + '<p class="mute" style="font-size:13.5px;margin-top:14px">病人、計價類別與庫存是示範資料。價格是網路市價，不是醫院的收費標準。</p>';
+function hist() {
+  $('hs').innerHTML = `<h2 style="font-size:18px;margin-bottom:8px">帳單紀錄</h2>` + (bills.length ? bills.slice(-20).reverse().map(b => `<div class="old"><span><b>${esc(b.name)}</b><small class="n">${esc(b.no)}・${new Date(b.t).toLocaleString('zh-TW')}</small>${b.by ? `<small>開單：${esc(b.by)}</small>` : ''}</span><span class="n">NT$ ${money(b.rows.reduce((n, x) => n + due(x.billing, x.price * x.qty), 0))}</span><button data-l="old" data-id="${esc(b.no)}">再印一次</button></div>`).join('') : '<p class="mute" style="border-top:1px solid var(--line);padding:14px 0">還沒有完成的帳單。</p>') + `<button data-l="csv"${recs.length ? '' : ' disabled'} style="margin-top:8px">匯出 CSV</button>`;
 }
-const ptOpts = () => SEED.patients.map(p => `<option value="${p.mrn}"${p.mrn === pt ? ' selected' : ''}>${esc(p.name)}・${esc(p.bed)}</option>`).join('');
-function setPt(v) { pt = v; save('pt', pt); $('pt').innerHTML = ptOpts(); cost(); if (!$('list').hidden) list(); }
-$('pt').onchange = e => setPt(e.target.value);
-$('list').addEventListener('change', e => { if (e.target.id === 'pt2') setPt(e.target.value); });
-$('list').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const a = b.dataset.l, r = recs.find(x => x.id === b.dataset.id);
-  if (a === 'csv') { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['時間', '病歷號', '品項', '批號', '效期', '計價類別', '數量', '單價', '病人應繳'], ...mine().map(r => { const p = byId(r.pid); return [new Date(r.t).toLocaleString('zh-TW'), r.mrn, p.name, r.lot, r.exp, p.billing, r.qty, p.price, due(p.billing, p.price * r.qty)]; })]; const u = document.createElement('a'); u.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); u.download = `敷料清單_${today()}.csv`; u.click(); return; }
+function setPt(v) { pt = v; save('pt', pt); }
+['order', 'set'].forEach(k => $(k).addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const a = b.dataset.l, r = recs.find(x => x.id === b.dataset.id);
+  if (a === 'csv') { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['時間', '病歷號', '品項', '批號', '效期', '計價類別', '數量', '單價', '病人應繳'], ...recs.map(r => { const p = byId(r.pid); return [new Date(r.t).toLocaleString('zh-TW'), r.mrn, p.name, r.lot, r.exp, p.billing, r.qty, p.price, due(p.billing, p.price * r.qty)]; })]; const u = document.createElement('a'); u.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); u.download = `敷料清單_${today()}.csv`; u.click(); return; }
+  if (a === 'bands') return bands();
   if (a === 'bill') return bill();
   if (a === 'old') return bill(bills.find(x => x.no === b.dataset.id));
   if (a === '-' && r.qty > 1) r.qty--;
   if (a === '+') { const p = byId(r.pid), k = p.batches.find(x => x.lot === r.lot && x.exp === r.exp); if (k && left(p, k) < 1) return toast('這一批庫存不足'); r.qty++; }
-  if (a === 'x') { const i = recs.indexOf(r); recs.splice(i, 1); toast('已移除', () => { recs.splice(i, 0, r); save('recs', recs); list(); panel(); }); if (hit && hit.done === r.id) hit.done = null; }
-  save('recs', recs); list(); panel(); });
+  if (a === 'x') { const i = recs.indexOf(r); recs.splice(i, 1); toast('已移除', () => { recs.splice(i, 0, r); save('recs', recs); panel(); }); }
+  save('recs', recs); panel(); }));
 // 繳費單：先預覽，列印後按「完成」才結案；結案時把當下的品名和價格存下來，之後改價也不會變
-let cur = null;
+let cur = null, backTo = 'scan';
 const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', D: 'nnnnwwnnw', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
 function code39(s) { let x = 10, b = ''; for (const c of `*${s}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) b += `<rect x="${x}" width="${w}" height="34"/>`; x += w; }); x++; } return `<svg class="bc" viewBox="0 0 ${x + 9} 34" preserveAspectRatio="none" role="img" aria-label="單號條碼 ${s}">${b}</svg>`; }
 function capital(n) { // 國字大寫金額
@@ -648,34 +621,69 @@ function capital(n) { // 國字大寫金額
   n = Math.round(n); if (!n) return '零元整'; const h = Math.floor(n / 1e4), l = n % 1e4; return (h ? g4(h) + '萬' : '') + (h && l && l < 1000 ? '零' : '') + g4(l) + '元整';
 }
 function bill(old) {
+  backTo = old ? 'set' : 'scan';
   if (!old && !mine().length) return toast('這位病人還沒有項目');
-  const w = SEED.patients.find(p => p.mrn === pt), d = today().replace(/-/g, '');
-  cur = old || { no: 'D' + d + '-' + String(bills.filter(b => b.no.startsWith('D' + d)).length + 1).padStart(3, '0'), t: Date.now(), mrn: w.mrn, name: w.name, bed: w.bed, ids: mine().map(r => r.id), rows: mine().map(r => { const p = byId(r.pid); return { name: p.name, size: p.size, lot: r.lot, exp: r.exp, billing: p.billing, qty: r.qty, price: p.price }; }) };
+  const w = patient() || {}, d = today().replace(/-/g, '');
+  cur = old || { no: 'D' + d + '-' + String(bills.filter(b => b.no.startsWith('D' + d)).length + 1).padStart(3, '0'), t: Date.now(), mrn: w.mrn, name: w.name, by: staffNow().name, ids: mine().map(r => r.id), rows: mine().map(r => { const p = byId(r.pid); return { name: p.name, size: p.size, lot: r.lot, exp: r.exp, billing: p.billing, qty: r.qty, price: p.price }; }) };
   const all = cur.rows.reduce((n, x) => n + due(x.billing, x.price * x.qty), 0), D = new Date(cur.t), day = `${D.getFullYear() - 1911} 年 ${D.getMonth() + 1} 月 ${D.getDate()} 日`, tm = `${pad(D.getHours())}:${pad(D.getMinutes())}`, hosp = esc(cfg.hosp || '○○醫院');
   const head = part => `<div class="hd"><div><p class="ho">${hosp}</p><p class="dp">急診醫學部</p></div><div class="ti"><h1>醫療費用繳費單</h1><p>${part}</p></div><div class="no">${code39(cur.no)}<span class="n">${esc(cur.no)}</span></div></div>`;
-  const who = `<dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號碼</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>床位</dt><dd>${esc(cur.bed)}</dd></div><div><dt>就診日期</dt><dd>${day}</dd></div><div><dt>開單時間</dt><dd class="n">${tm}</dd></div><div><dt>繳費狀態</dt><dd>未繳費</dd></div></dl>`;
+  const who = `<dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號碼</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>科別</dt><dd>急診</dd></div><div><dt>就診日期</dt><dd>${day}</dd></div><div><dt>開單時間</dt><dd class="n">${tm}</dd></div><div><dt>繳費狀態</dt><dd>未繳費</dd></div></dl>`;
   $('bill').innerHTML = `<div class="bar2 np"><button data-b="back">返回</button><button class="go" data-b="print">列印</button>${old ? '' : '<button class="big" data-b="done">完成，換下一位</button>'}</div>
 <article class="paper"><section>${head('第一聯　病人收執')}${who}
 <table><thead><tr><th class="c">項次</th><th>品名及規格</th><th class="c">計價類別</th><th class="r">數量</th><th class="r">單價</th><th class="r">應繳金額</th></tr></thead><tbody>${cur.rows.map((x, i) => `<tr><td class="c n">${i + 1}</td><td>${esc(x.name)}<small>${esc(x.size)}${x.lot && x.lot !== '—' ? '　批號 ' + esc(x.lot) : ''}</small></td><td class="c">${esc(x.billing)}</td><td class="r n">${x.qty}</td><td class="r n">${x.billing === '自費' ? money(x.price) : '—'}</td><td class="r n">${amt(x.billing, x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
 <div class="due2"><p>新臺幣　${capital(all)}</p><p><span>本次應繳金額</span><b class="n">NT$ ${money(all)}</b></p></div>
-<div class="nt"><ol><li>請持本單至批價繳費櫃檯繳費。</li><li>本單為繳費通知，不是收據。繳費後請向櫃檯索取正式收據。</li><li>「健保申報」與「含處置費」的項目，不另向您收費。</li></ol><div class="sg"><span>開單人員</span><span>核對人員</span></div></div></section>
+<div class="nt"><ol><li>請持本單至批價繳費櫃檯繳費。</li><li>本單為繳費通知，不是收據。繳費後請向櫃檯索取正式收據。</li><li>「健保申報」與「含處置費」的項目，不另向您收費。</li></ol><div class="sg"><span>開單人員${cur.by ? '　' + esc(cur.by) : ''}</span><span>核對人員</span></div></div></section>
 <p class="cut"><span>請沿虛線撕開</span></p>
 <section class="stub">${head('第二聯　繳費櫃檯存查')}<div class="s2"><dl class="who"><div><dt>姓名</dt><dd>${esc(cur.name)}</dd></div><div><dt>病歷號碼</dt><dd class="n">${esc(cur.mrn)}</dd></div><div><dt>就診日期</dt><dd>${day}</dd></div><div><dt>品項數</dt><dd>${cur.rows.length} 項</dd></div><div class="am"><dt>應繳金額</dt><dd class="n">NT$ ${money(all)}</dd></div></dl><div class="st2">收費章</div></div></section>
 <p class="ft">示範版本：病人資料為虛構，單價為網路市價，不是醫院收費標準。</p></article>`;
   view('bill');
 }
 $('bill').addEventListener('click', e => { const a = e.target.closest('[data-b]')?.dataset.b; if (!a) return;
-  if (a === 'back') view('list');
+  if (a === 'back') view(backTo);
   if (a === 'print') window.print();
-  if (a === 'done') { const b = cur, ids = new Set(b.ids); bills.push(b); recs.forEach(r => { if (ids.has(r.id)) r.bill = b.no; }); save('bills', bills); save('recs', recs); reset(); view('scan'); toast('帳單已完成，請選下一位病人', () => { bills = bills.filter(x => x !== b); recs.forEach(r => { if (r.bill === b.no) delete r.bill; }); save('bills', bills); save('recs', recs); if (!$('list').hidden) list(); panel(); }); } });
+  if (a === 'done') { const b = cur, ids = new Set(b.ids); bills.push(b); recs.forEach(r => { if (ids.has(r.id)) r.bill = b.no; }); save('bills', bills); save('recs', recs); setPt(null); reset(); view('scan'); toast('帳單已完成，請掃下一位病人的手環', () => { setPt(b.mrn); bills = bills.filter(x => x !== b); recs.forEach(r => { if (r.bill === b.no) delete r.bill; }); save('bills', bills); save('recs', recs); reset(); }); } });
+function bands() { backTo = 'set'; $('bill').innerHTML = `<div class="bar2 np"><button data-b="back">返回</button><button class="go" data-b="print">列印</button></div><div class="bands">${SEED.patients.map(p => `<div class="band"><b>${esc(p.name)}</b><span>病歷號 <span class="n">${esc(p.mrn)}</span></span>${code39(p.mrn)}</div>`).join('')}<p class="mute">示範病人，資料是虛構的。</p></div>`; view('bill'); }
+let sf = 'all', sq = '';
 function stock() {
-  const o = p => avail(p) < p.safety ? 0 : 1, exp = P.reduce((n, p) => n + p.batches.filter(b => b.exp < today()).length, 0), low = P.filter(p => !o(p)).length;
-  $('stock').innerHTML = `<header><div><h1>${low} 項低於安全量，${exp} 批已過期</h1><p class="mute">先到期的批號優先使用，過期批號不計入可用數量。</p></div></header>` + [...P].sort((a, b) => o(a) - o(b)).map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}</div>`; }).join('');
+  const isLow = p => avail(p) < p.safety, isOld = p => p.batches.some(b => b.exp < today()), low = P.filter(isLow).length, old = P.filter(isOld).length;
+  $('stock').innerHTML = `<header><div><h1>庫存</h1><p class="mute">先到期的先用，過期的不計入可用數量。</p></div></header><div class="tools"><input id="sq" type="search" placeholder="找敷料或位置" aria-label="找敷料或位置" value="${esc(sq)}"><div class="chips">${[['all', `全部 ${P.length}`], ['low', `快用完 ${low}`], ['old', `有過期 ${old}`]].map(([k, t]) => `<button data-f="${k}" aria-pressed="${sf === k}">${t}</button>`).join('')}</div></div><div id="sl"></div>`;
+  const rows = () => { const q = sq.trim().toLowerCase(), L = P.filter(p => (sf === 'all' || (sf === 'low' ? isLow : isOld)(p)) && (p.name + p.brand + p.type + p.loc).toLowerCase().includes(q)).sort((a, b) => isLow(b) - isLow(a));
+    $('sl').innerHTML = L.map(p => { const n = avail(p); return `<div class="item stock">${thumb(p)}<div><b>${esc(p.name)}</b><small>${esc(p.loc)}　${p.batches.map(b => `<span class="n"${b.exp < today() ? ' style="color:var(--red)"' : ''}>${esc(b.exp)}${b.exp < today() ? ' 已過期' : ' 到期'}</span>`).join('、')}</small></div>${bar(n + ' 片', '安全量 ' + p.safety, n / (p.safety * 2) * 100, n < p.safety ? 'r' : 'g')}${can('stock') ? `<details><summary>補貨</summary><form data-pid="${p.id}"><label>數量<input name="qty" type="number" inputmode="numeric" min="1" max="9999" step="1" required></label><label>批號<input name="lot" maxlength="30" required autocomplete="off"></label><label>效期<input name="exp" type="date" min="${today()}" required></label><button class="dark">加入庫存</button></form></details>` : ''}</div>`; }).join('') || '<p class="empty">沒有符合的敷料。</p>'; };
+  rows(); $('sq').oninput = e => { sq = e.target.value; rows(); };
 }
+$('stock').addEventListener('click', e => { const f = e.target.dataset.f; if (f) { sf = f; stock(); } });
+$('stock').addEventListener('submit', e => { e.preventDefault(); if (!can('stock')) return; const d = new FormData(e.target), a = { pid: e.target.dataset.pid, qty: Math.floor(+d.get('qty')), lot: d.get('lot').trim(), exp: d.get('exp') }; if (!(a.qty > 0) || !a.lot || !a.exp) return;
+  added.push(a); save('added', added); restock(a); stock(); toast(`${byId(a.pid).name} 補了 ${a.qty} 片`, () => { added = added.filter(x => x !== a); save('added', added); restock(a, -1); stock(); }); });
 function setv() {
-  $('set').innerHTML = `<header><h1>設定</h1></header>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><label>醫院名稱（印在繳費單上）<input id="fh" autocomplete="organization" placeholder="○○醫院" value="${esc(cfg.hosp || '')}"></label><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空所有帳單和紀錄</button></div>`;
-  shareQR();
+  $('set').innerHTML = `<header><div><h1>帳號管理</h1><p class="mute">開單時會把目前使用者的名字印在繳費單上。</p></div></header><section id="us" style="max-width:520px;margin-bottom:40px"></section><section id="hs" style="max-width:520px;margin-bottom:40px"></section><section class="form" style="margin-bottom:36px"><h2 style="font-size:18px">示範病人手環</h2><small>印出來，或開在另一個螢幕上，就能用掃描醫藥頁讀條碼。</small><button data-l="bands">開啟手環條碼</button></section>${cfg.key ? '<section class="form" id="share"><h2 style="font-size:18px">手機掃這個就能用</h2><div id="qr"></div><small>用手機相機掃描，會打開網站並自動設定好影像辨識。給組員掃也可以，請不要公開張貼。</small></section>' : ''}<form class="form" id="fs"><h2 style="font-size:18px">網站設定</h2><label>醫院名稱（印在繳費單上）<input id="fh" autocomplete="organization" placeholder="○○醫院" value="${esc(cfg.hosp || '')}"></label><label>Roboflow 模型 ID<input id="fm" autocomplete="off" placeholder="-ucoql/dressing-rhm0g-1-rfdetr-small-t1" value="${esc(cfg.model)}"></label><label>Publishable Key（rf_ 開頭）<input id="fk" type="password" autocomplete="off" value="${esc(cfg.key)}"></label><small>用相機掃描時，會先讀條碼，讀不到才用影像辨識。模型會下載到這台裝置上執行，照片不會上傳；第一次要下載約 42 MB，之後每次開網頁約需半分鐘準備，建議用 Wi-Fi。模型學的是拆開後的敷料，不是包裝。請用 publishable key，不要用 private key。金鑰只存在這台裝置。</small><button class="dark">儲存</button><button type="button" id="ft">測試連線</button><p id="fr" role="status" hidden></p></form><div class="form" style="margin-top:36px"><h2 style="font-size:18px">示範資料</h2><button id="wipe">清空所有帳單和紀錄</button></div>`;
+  if (!can('admin')) { $('share')?.remove(); $('fs').remove(); $('wipe').parentNode.remove(); }
+  staff(); hist(); shareQR();
 }
+const pinIn = (id, l) => `<label>${l}<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" title="4 到 8 個數字" autocomplete="off" required></label>`;
+function staff() {
+  const m = staffNow(), H = 'style="font-size:18px;margin-bottom:8px"';
+  $('us').innerHTML = `<h2 ${H}>我的帳號</h2><div class="old"><span><b>${esc(m.name)}</b><small>${esc(m.role)}</small></span><button data-out>登出</button></div><details class="pw"><summary>改我的密碼</summary><form class="form" data-pin="${m.id}">${pinIn('np-me', '新密碼（4 到 8 個數字）')}<button class="dark">儲存密碼</button></form></details>`
+    + (can('admin') ? `<h2 style="font-size:18px;margin:30px 0 8px">誰可以使用</h2>` + users.map(u => `<div class="usr"><div class="old"><span><b>${esc(u.name)}</b><small>${esc(u.role)}${u.on ? '' : '・已停用'}</small></span>${u.id === me ? '<span class="mute">目前登入</span>' : `<button data-ux="${u.id}" aria-label="移除 ${esc(u.name)}">移除</button>`}</div><div class="pm">${[['on', '可以登入'], ['stock', '可以改庫存'], ['admin', '可以管理帳號']].map(([k, t]) => `<label><input type="checkbox" data-pm="${k}" data-id="${u.id}"${u[k] ? ' checked' : ''}${u.id === me && k !== 'stock' ? ' disabled' : ''}>${t}</label>`).join('')}</div>${u.id === me ? '' : `<details class="pw"><summary>重設密碼</summary><form class="form" data-pin="${u.id}">${pinIn('np-' + u.id, '新密碼（4 到 8 個數字）')}<button class="dark">儲存密碼</button></form></details>`}</div>`).join('')
+    + `<h2 style="font-size:18px;margin:30px 0 8px">新增人員</h2><form class="form" id="fu"><label>姓名<input id="un" required maxlength="20" autocomplete="off"></label><label>職稱<select id="ur" style="display:block;width:100%;margin-top:5px"><option>護理師</option><option>醫師</option><option>管理員</option></select></label>${pinIn('upin', '密碼（4 到 8 個數字）')}<button class="dark">新增人員</button></form>` : '<p class="mute" style="margin-top:14px">要新增人員或改權限，請找管理員。</p>');
+}
+$('set').addEventListener('click', e => { const x = e.target.dataset.ux; if (!x || !can('admin')) return;
+  const o = users; users = users.filter(u => u.id !== x); saveU(); staff(); toast('已移除人員', () => { users = o; saveU(); if ($('us') && staffNow()) staff(); }); });
+$('set').addEventListener('change', e => { const k = e.target.dataset.pm, u = users.find(u => u.id === e.target.dataset.id); if (!k || !u || !can('admin')) return; u[k] = e.target.checked; saveU(); toast(`${u.name}：${{ on: '登入', stock: '改庫存', admin: '管理帳號' }[k]}${u[k] ? '已開放' : '已關閉'}`); });
+// 登入
+let who1 = null, bad = 0, lock = 0;
+function login() {
+  const u = users.find(x => x.id === who1);
+  $('login').innerHTML = `<div class="lg"><div class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><h1>急診敷料系統</h1><p>辨識敷料、查庫存、開繳費單</p></div>` + (u ? `<form id="lf"><h2>${esc(u.name)}</h2><p class="mute">${esc(u.role)}</p>${pinIn('lp', '密碼')}${u.demo ? `<p class="mute">示範帳號，密碼是 <b class="n">${esc(u.demo)}</b></p>` : ''}<p id="le" class="alert bad" role="alert" hidden></p><button class="go">登入</button><button type="button" class="lk" data-back>換一個人</button></form>` : `<div id="lf"><h2>請選擇你的帳號</h2>${users.filter(u => u.on).map(u => `<button class="opt" data-who="${u.id}"><span>${esc(u.name)}<small>${esc(u.role)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`) + '</div>';
+  if (u) $('lp').focus();
+}
+$('login').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.who) { who1 = b.dataset.who; login(); } if ('back' in b.dataset) { who1 = null; login(); } });
+$('login').addEventListener('submit', async e => { e.preventDefault(); const u = users.find(x => x.id === who1 && x.on), err = m => { $('le').hidden = false; $('le').textContent = m; $('lp').value = ''; $('lp').focus(); };
+  if (Date.now() < lock) return err('錯太多次，請等 30 秒再試。');
+  if (!u || !await okPin(u, $('lp').value)) { if (++bad >= 5) { lock = Date.now() + 3e4; bad = 0; } return err('密碼不對，請再輸入一次。'); }
+  bad = 0; me = u.id; who1 = null; try { sessionStorage.setItem('dscan.me', me); } catch {} enter(); });
+function enter() { $('app').classList.toggle('out', !staffNow()); if (!staffNow()) return view('login'); $('nu').textContent = staffNow().name; view('scan'); startCam(); }
+function logout() { me = null; try { sessionStorage.removeItem('dscan.me'); } catch {} if (stream) stopCam(); demo = false; setPt(null); reset(); camWas = false; enter(); }
+document.addEventListener('click', e => { if (e.target.closest('[data-out]')) logout(); });
 // 金鑰放在網址 # 後面，只留在瀏覽器，不會傳到網站伺服器
 async function shareQR() {
   const el = $('qr'); if (!el) return;
@@ -688,23 +696,28 @@ function takeKey() {
   const m = location.hash.match(/^#k=(rf_[\w-]+)$/); if (!m) return;
   cfg.key = m[1]; save('cfg', cfg); history.replaceState(null, '', location.pathname); toast('影像辨識已自動設定好'); loadModel().catch(() => {});
 }
-$('set').addEventListener('submit', e => { e.preventDefault(); readCfg(); setv(); toast('已儲存'); });
+$('set').addEventListener('submit', e => { e.preventDefault();
+  const pid = e.target.dataset.pin;
+  if (pid) { const u = users.find(x => x.id === pid); if (u && (pid === me || can('admin'))) setPin(u, e.target.querySelector('input').value).then(() => { saveU(); staff(); toast('密碼已更新'); }); return; }
+  if (!can('admin')) return;
+  if (e.target.id === 'fu') { const n = $('un').value.trim(), r = $('ur').value, pin = $('upin').value; if (!n) return; const u = { id: 'u' + Date.now(), name: n, role: r, on: true, stock: r !== '醫師', admin: r === '管理員' }; setPin(u, pin).then(() => { users = [...users, u]; saveU(); staff(); toast('已新增：' + n); }); return; }
+  readCfg(); setv(); toast('已儲存'); });
 function readCfg() { cfg = { hosp: $('fh').value.trim(), model: $('fm').value.trim().replace(/^\/+|\/+$/g, ''), key: $('fk').value.trim() }; save('cfg', cfg); }
 $('set').addEventListener('click', async e => { if (e.target.id !== 'ft') return; const b = e.target, o = $('fr'), say = (s, bad) => { o.hidden = false; o.className = 'alert' + (bad ? ' bad' : ''); o.textContent = s; };
   readCfg(); if (!/^[\w-]+\/[\w-]+$/.test(cfg.model) || !cfg.key) return say('請填模型 ID 和 Publishable Key。', 1);
   b.disabled = true; say('下載模型中，約需半分鐘。');
   try { const im = new Image(); im.src = SHOTS[0].src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); const L = await detect(c); say(L.length ? `連線成功。用「${byId(SHOTS[0].id).name}」樣品照測試，辨識為：${byId(L[0].id).name}（${Math.round(L[0].conf * 100)}%）。` : '連線成功。測試用的是包裝照片，這個模型學的是拆開後的敷料，所以沒有認出品項是正常的。'); } catch (x) { say(x.message, 1); } b.disabled = false; });
-$('set').addEventListener('click', e => { if (e.target.id === 'wipe') { const old = recs, ob = bills; recs = []; bills = []; save('recs', recs); save('bills', bills); if (hit) hit.done = null; panel(); toast('已清空所有帳單和紀錄', () => { recs = old; bills = ob; save('recs', recs); save('bills', bills); panel(); }); } });
+$('set').addEventListener('click', e => { if (e.target.id === 'wipe' && can('admin')) { const old = recs, ob = bills; recs = []; bills = []; save('recs', recs); save('bills', bills); hist(); panel(); toast('已清空所有帳單和紀錄', () => { recs = old; bills = ob; save('recs', recs); save('bills', bills); panel(); if ($('hs')) hist(); }); } });
 
 let tm; function toast(m, undo) { const t = $('toast'); t.innerHTML = `<span>${esc(m)}</span>${undo ? '<button>復原</button>' : ''}`; if (undo) t.querySelector('button').onclick = () => { undo(); t.hidden = true; }; t.hidden = false; clearTimeout(tm); tm = setTimeout(() => t.hidden = true, undo ? 6000 : 3000); }
 function view(v) {
   $('toast').hidden = true;
   if (v !== 'scan' && stream) { camWas = true; stopCam(); } document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== v);
-  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === (v === 'bill' ? 'list' : v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  ({ list, stock, set: setv, bill() {} }[v] || (() => { size(); draw(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
+  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === (v === 'bill' ? backTo : v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  ({ stock, login, set: setv, bill() {} }[v] || (() => { size(); draw(); panel(); if (camWas) startCam(); camWas = false; }))(); scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); });
-$('pt').innerHTML = ptOpts(); srcTag(); tip(); panel(); view('scan'); setInterval(measure, 200); loop(); takeKey(); liveCode(); liveModel(); if (cfg.key) loadModel().catch(() => {}); addEventListener('hashchange', takeKey);
+tip(); panel(); enter(); setInterval(measure, 200); loop(); lib().catch(() => {}); takeKey(); liveCode(); liveModel(); if (cfg.key) loadModel().catch(() => {}); addEventListener('hashchange', takeKey); // enter() 登入後直接開相機；不允許或沒有相機時才顯示開始卡片
 }
 </script>
 </body>
